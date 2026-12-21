@@ -1,0 +1,6 @@
+seed 0 joint=0.620 norace=0.611 complete=0.659 w20_joint=0.407 w20_iwpc=0.426 w20_oracle=0.576
+seed 1 joint=0.594 norace=0.584 complete=0.629 w20_joint=0.357 w20_iwpc=0.419 w20_oracle=0.543
+seed 2 joint=0.607 norace=0.597 complete=0.643 w20_joint=0.400 w20_iwpc=0.445 w20_oracle=0.590
+seed 3 joint=0.623 norace=0.600 complete=0.656 w20_joint=0.399 w20_iwpc=0.423 w20_oracle=0.597
+seed 4 joint=0.586 norace=0.596 complete=0.628 w20_joint=0.407 w20_iwpc=0.449 w20_oracle=0.612
+wrote results/extra.json 535s

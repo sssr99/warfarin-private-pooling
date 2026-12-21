@@ -1,0 +1,10 @@
+{"gene": "VKORC1_-1639", "seed": 0, "n_targets": 637, "k": 3, "baseline_marginal": 0.3751962323390895, "off": 0.5416}
+{"gene": "VKORC1_-1639", "seed": 1, "n_targets": 625, "k": 3, "baseline_marginal": 0.3648, "off": 0.5104}
+{"gene": "VKORC1_-1639", "seed": 2, "n_targets": 608, "k": 3, "baseline_marginal": 0.3536184210526316, "off": 0.4885}
+{"gene": "VKORC1_-1639", "seed": 3, "n_targets": 639, "k": 3, "baseline_marginal": 0.3568075117370892, "off": 0.5399}
+{"gene": "VKORC1_-1639", "seed": 4, "n_targets": 627, "k": 3, "baseline_marginal": 0.3827751196172249, "off": 0.5167}
+{"gene": "CYP2C9", "seed": 0, "n_targets": 839, "k": 6, "baseline_marginal": 0.7497020262216925, "off": 0.7485}
+{"gene": "CYP2C9", "seed": 1, "n_targets": 847, "k": 6, "baseline_marginal": 0.7638724911452184, "off": 0.7615}
+{"gene": "CYP2C9", "seed": 2, "n_targets": 837, "k": 6, "baseline_marginal": 0.7383512544802867, "off": 0.7372}
+{"gene": "CYP2C9", "seed": 3, "n_targets": 840, "k": 6, "baseline_marginal": 0.7357142857142858, "off": 0.7369}
+{"gene": "CYP2C9", "seed": 4, "n_targets": 837, "k": 6, "baseline_marginal": 0.7359617682198327, "off": 0.7336}

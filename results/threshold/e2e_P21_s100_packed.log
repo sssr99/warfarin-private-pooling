@@ -1,0 +1,223 @@
+keygen {"pk_chain_s": 0.33480000495910645, "relin_key_s": 1.616999864578247, "sum_keys_s": 6.184857130050659}
+data upload 1.1s
+high step 1/100 server 14.8s dec 0.8s dev 7.00e-10
+high step 2/100 server 15.9s dec 0.8s dev 6.67e-10
+high step 3/100 server 15.0s dec 0.8s dev 6.97e-10
+high step 4/100 server 18.2s dec 0.8s dev 7.57e-10
+high step 5/100 server 16.3s dec 1.0s dev 9.51e-10
+high step 6/100 server 16.0s dec 0.8s dev 8.94e-10
+high step 7/100 server 15.5s dec 1.1s dev 1.07e-09
+high step 8/100 server 19.2s dec 0.8s dev 1.60e-09
+high step 9/100 server 15.9s dec 0.8s dev 1.33e-09
+high step 10/100 server 15.8s dec 0.8s dev 1.57e-09
+high step 11/100 server 15.5s dec 0.8s dev 1.95e-09
+high step 12/100 server 16.8s dec 0.9s dev 2.28e-09
+high step 13/100 server 16.0s dec 0.8s dev 2.43e-09
+high step 14/100 server 18.4s dec 0.8s dev 2.65e-09
+high step 15/100 server 23.0s dec 0.8s dev 2.93e-09
+high step 16/100 server 21.3s dec 0.8s dev 3.61e-09
+high step 17/100 server 20.8s dec 0.8s dev 3.58e-09
+high step 18/100 server 21.2s dec 0.8s dev 3.74e-09
+high step 19/100 server 22.9s dec 0.8s dev 4.19e-09
+high step 20/100 server 20.3s dec 0.8s dev 4.49e-09
+high step 21/100 server 21.5s dec 0.8s dev 4.97e-09
+high step 22/100 server 19.7s dec 0.8s dev 5.45e-09
+high step 23/100 server 19.9s dec 0.8s dev 6.27e-09
+high step 24/100 server 22.0s dec 0.8s dev 6.05e-09
+high step 25/100 server 21.6s dec 1.0s dev 5.99e-09
+high step 26/100 server 17.8s dec 0.8s dev 5.70e-09
+high step 27/100 server 19.3s dec 0.8s dev 5.73e-09
+high step 28/100 server 18.8s dec 0.8s dev 5.73e-09
+high step 29/100 server 18.9s dec 0.8s dev 5.28e-09
+high step 30/100 server 19.5s dec 0.8s dev 5.87e-09
+high step 31/100 server 19.9s dec 0.8s dev 5.98e-09
+high step 32/100 server 19.9s dec 0.8s dev 6.01e-09
+high step 33/100 server 20.7s dec 1.0s dev 5.79e-09
+high step 34/100 server 19.4s dec 0.8s dev 5.65e-09
+high step 35/100 server 14.9s dec 0.8s dev 5.60e-09
+high step 36/100 server 13.8s dec 0.8s dev 1.70e-09
+high step 37/100 server 14.1s dec 0.8s dev 1.71e-09
+high step 38/100 server 15.9s dec 0.8s dev 1.95e-09
+high step 39/100 server 14.7s dec 0.8s dev 1.71e-09
+high step 40/100 server 13.7s dec 0.8s dev 1.65e-09
+high step 41/100 server 14.4s dec 0.8s dev 1.68e-09
+high step 42/100 server 17.8s dec 0.8s dev 1.67e-09
+high step 43/100 server 16.3s dec 0.8s dev 1.64e-09
+high step 44/100 server 16.3s dec 0.8s dev 1.66e-09
+high step 45/100 server 16.0s dec 0.8s dev 1.67e-09
+high step 46/100 server 15.4s dec 0.8s dev 1.65e-09
+high step 47/100 server 16.4s dec 0.8s dev 1.97e-09
+high step 48/100 server 15.6s dec 0.8s dev 1.74e-09
+high step 49/100 server 15.8s dec 0.8s dev 1.71e-09
+high step 50/100 server 15.3s dec 0.8s dev 1.61e-09
+high step 51/100 server 14.8s dec 0.8s dev 1.81e-09
+high step 52/100 server 13.9s dec 0.8s dev 1.65e-09
+high step 53/100 server 14.7s dec 0.9s dev 1.60e-09
+high step 54/100 server 17.8s dec 0.8s dev 1.70e-09
+high step 55/100 server 16.0s dec 0.9s dev 1.52e-09
+high step 56/100 server 15.7s dec 0.8s dev 1.55e-09
+high step 57/100 server 14.2s dec 0.8s dev 1.99e-09
+high step 58/100 server 14.3s dec 0.8s dev 1.65e-09
+high step 59/100 server 14.7s dec 0.8s dev 1.98e-09
+high step 60/100 server 13.9s dec 0.8s dev 1.91e-09
+high step 61/100 server 14.5s dec 0.8s dev 1.87e-09
+high step 62/100 server 13.7s dec 0.8s dev 1.81e-09
+high step 63/100 server 16.8s dec 0.8s dev 1.67e-09
+high step 64/100 server 15.2s dec 0.8s dev 1.92e-09
+high step 65/100 server 14.7s dec 0.8s dev 1.64e-09
+high step 66/100 server 14.5s dec 0.8s dev 1.87e-09
+high step 67/100 server 13.2s dec 0.8s dev 2.06e-09
+high step 68/100 server 12.7s dec 0.8s dev 2.25e-09
+high step 69/100 server 14.7s dec 0.8s dev 2.39e-09
+high step 70/100 server 13.1s dec 0.8s dev 2.66e-09
+high step 71/100 server 14.1s dec 0.8s dev 2.28e-09
+high step 72/100 server 14.8s dec 0.8s dev 2.37e-09
+high step 73/100 server 14.0s dec 0.8s dev 2.09e-09
+high step 74/100 server 14.7s dec 0.8s dev 2.51e-09
+high step 75/100 server 15.9s dec 0.8s dev 2.11e-09
+high step 76/100 server 16.5s dec 0.8s dev 1.89e-09
+high step 77/100 server 15.0s dec 0.8s dev 1.94e-09
+high step 78/100 server 18.4s dec 0.8s dev 2.25e-09
+high step 79/100 server 16.2s dec 0.8s dev 2.13e-09
+high step 80/100 server 13.6s dec 0.8s dev 1.98e-09
+high step 81/100 server 16.7s dec 0.8s dev 2.04e-09
+high step 82/100 server 16.2s dec 0.8s dev 2.10e-09
+high step 83/100 server 16.6s dec 0.8s dev 1.95e-09
+high step 84/100 server 15.5s dec 0.8s dev 2.10e-09
+high step 85/100 server 14.0s dec 0.8s dev 1.87e-09
+high step 86/100 server 15.4s dec 0.9s dev 2.09e-09
+high step 87/100 server 18.0s dec 0.8s dev 2.04e-09
+high step 88/100 server 15.5s dec 0.8s dev 2.35e-09
+high step 89/100 server 14.0s dec 0.8s dev 2.28e-09
+high step 90/100 server 15.1s dec 0.8s dev 2.84e-09
+high step 91/100 server 15.0s dec 0.8s dev 2.22e-09
+high step 92/100 server 16.0s dec 0.8s dev 2.16e-09
+high step 93/100 server 15.3s dec 0.8s dev 2.48e-09
+high step 94/100 server 15.6s dec 0.8s dev 2.21e-09
+high step 95/100 server 14.8s dec 0.8s dev 2.48e-09
+high step 96/100 server 15.9s dec 0.8s dev 2.05e-09
+high step 97/100 server 15.0s dec 0.8s dev 2.25e-09
+high step 98/100 server 16.1s dec 0.8s dev 2.20e-09
+high step 99/100 server 15.1s dec 0.8s dev 2.27e-09
+high step 100/100 server 15.5s dec 0.8s dev 2.50e-09
+low step 1/100 server 14.9s dec 0.8s dev 1.08e-09
+low step 2/100 server 15.3s dec 0.8s dev 1.27e-09
+low step 3/100 server 13.8s dec 0.8s dev 1.11e-09
+low step 4/100 server 14.4s dec 0.8s dev 1.30e-09
+low step 5/100 server 15.0s dec 0.8s dev 1.21e-09
+low step 6/100 server 13.5s dec 0.8s dev 1.01e-09
+low step 7/100 server 17.4s dec 0.8s dev 9.32e-10
+low step 8/100 server 17.4s dec 0.8s dev 9.18e-10
+low step 9/100 server 15.5s dec 0.8s dev 9.72e-10
+low step 10/100 server 14.1s dec 0.8s dev 1.61e-09
+low step 11/100 server 14.5s dec 0.8s dev 1.23e-09
+low step 12/100 server 14.5s dec 0.8s dev 1.34e-09
+low step 13/100 server 15.2s dec 0.8s dev 2.09e-09
+low step 14/100 server 15.0s dec 0.8s dev 2.61e-09
+low step 15/100 server 13.8s dec 0.8s dev 2.60e-09
+low step 16/100 server 14.1s dec 0.8s dev 2.73e-09
+low step 17/100 server 14.8s dec 0.8s dev 2.41e-09
+low step 18/100 server 13.7s dec 0.8s dev 1.54e-09
+low step 19/100 server 14.8s dec 0.8s dev 1.54e-09
+low step 20/100 server 15.2s dec 0.8s dev 2.02e-09
+low step 21/100 server 17.6s dec 0.8s dev 2.03e-09
+low step 22/100 server 14.2s dec 0.8s dev 2.22e-09
+low step 23/100 server 15.5s dec 0.8s dev 2.57e-09
+low step 24/100 server 14.5s dec 1.0s dev 2.18e-09
+low step 25/100 server 13.4s dec 0.8s dev 2.18e-09
+low step 26/100 server 15.3s dec 0.8s dev 2.36e-09
+low step 27/100 server 14.1s dec 0.8s dev 2.48e-09
+low step 28/100 server 15.2s dec 0.8s dev 2.75e-09
+low step 29/100 server 14.6s dec 0.8s dev 1.77e-09
+low step 30/100 server 14.7s dec 0.9s dev 2.02e-09
+low step 31/100 server 15.2s dec 0.9s dev 2.18e-09
+low step 32/100 server 14.5s dec 0.8s dev 2.08e-09
+low step 33/100 server 15.3s dec 0.8s dev 2.58e-09
+low step 34/100 server 16.8s dec 0.8s dev 2.29e-09
+low step 35/100 server 13.3s dec 0.8s dev 2.37e-09
+low step 36/100 server 14.7s dec 0.8s dev 2.35e-09
+low step 37/100 server 13.9s dec 0.8s dev 2.28e-09
+low step 38/100 server 15.0s dec 0.8s dev 2.34e-09
+low step 39/100 server 15.1s dec 0.8s dev 2.36e-09
+low step 40/100 server 15.4s dec 0.9s dev 2.40e-09
+low step 41/100 server 15.6s dec 0.8s dev 2.30e-09
+low step 42/100 server 15.5s dec 0.8s dev 2.59e-09
+low step 43/100 server 15.2s dec 0.8s dev 2.51e-09
+low step 44/100 server 13.7s dec 0.8s dev 2.69e-09
+low step 45/100 server 15.7s dec 0.8s dev 2.83e-09
+low step 46/100 server 14.5s dec 0.8s dev 2.80e-09
+low step 47/100 server 14.0s dec 0.8s dev 2.72e-09
+low step 48/100 server 14.2s dec 0.8s dev 3.14e-09
+low step 49/100 server 15.5s dec 0.8s dev 3.17e-09
+low step 50/100 server 15.4s dec 0.8s dev 3.13e-09
+low step 51/100 server 16.6s dec 0.8s dev 3.14e-09
+low step 52/100 server 15.8s dec 0.8s dev 3.20e-09
+low step 53/100 server 14.2s dec 0.8s dev 3.19e-09
+low step 54/100 server 16.6s dec 0.8s dev 3.22e-09
+low step 55/100 server 16.0s dec 0.8s dev 3.25e-09
+low step 56/100 server 16.6s dec 0.8s dev 3.13e-09
+low step 57/100 server 15.4s dec 0.8s dev 3.06e-09
+low step 58/100 server 15.3s dec 0.8s dev 3.16e-09
+low step 59/100 server 14.4s dec 0.9s dev 3.33e-09
+low step 60/100 server 13.4s dec 0.8s dev 3.31e-09
+low step 61/100 server 15.3s dec 0.8s dev 3.41e-09
+low step 62/100 server 15.6s dec 0.8s dev 3.39e-09
+low step 63/100 server 15.1s dec 0.8s dev 3.44e-09
+low step 64/100 server 15.6s dec 0.8s dev 3.53e-09
+low step 65/100 server 14.6s dec 0.8s dev 3.61e-09
+low step 66/100 server 14.1s dec 0.8s dev 3.48e-09
+low step 67/100 server 15.6s dec 0.8s dev 3.53e-09
+low step 68/100 server 13.7s dec 0.8s dev 3.54e-09
+low step 69/100 server 15.0s dec 0.8s dev 3.56e-09
+low step 70/100 server 15.5s dec 0.8s dev 3.56e-09
+low step 71/100 server 15.7s dec 0.8s dev 3.66e-09
+low step 72/100 server 14.6s dec 0.8s dev 3.85e-09
+low step 73/100 server 17.2s dec 1.0s dev 3.69e-09
+low step 74/100 server 17.7s dec 0.8s dev 3.86e-09
+low step 75/100 server 14.6s dec 0.8s dev 3.87e-09
+low step 76/100 server 14.8s dec 0.8s dev 3.69e-09
+low step 77/100 server 16.5s dec 0.8s dev 3.76e-09
+low step 78/100 server 16.5s dec 0.8s dev 3.96e-09
+low step 79/100 server 14.2s dec 0.8s dev 3.89e-09
+low step 80/100 server 13.6s dec 0.8s dev 3.98e-09
+low step 81/100 server 13.3s dec 0.8s dev 4.17e-09
+low step 82/100 server 14.6s dec 0.8s dev 4.25e-09
+low step 83/100 server 15.5s dec 0.9s dev 4.29e-09
+low step 84/100 server 15.4s dec 0.8s dev 4.33e-09
+low step 85/100 server 15.5s dec 0.8s dev 4.26e-09
+low step 86/100 server 15.8s dec 0.8s dev 4.22e-09
+low step 87/100 server 13.6s dec 0.8s dev 4.30e-09
+low step 88/100 server 15.3s dec 0.8s dev 4.37e-09
+low step 89/100 server 14.5s dec 0.8s dev 4.47e-09
+low step 90/100 server 13.8s dec 0.8s dev 4.41e-09
+low step 91/100 server 16.2s dec 0.8s dev 4.51e-09
+low step 92/100 server 15.0s dec 0.9s dev 4.52e-09
+low step 93/100 server 15.2s dec 0.8s dev 4.58e-09
+low step 94/100 server 15.1s dec 0.8s dev 4.62e-09
+low step 95/100 server 15.6s dec 0.8s dev 4.66e-09
+low step 96/100 server 15.5s dec 0.8s dev 4.67e-09
+low step 97/100 server 16.3s dec 0.8s dev 4.78e-09
+low step 98/100 server 16.5s dec 0.9s dev 4.59e-09
+low step 99/100 server 15.2s dec 0.8s dev 4.58e-09
+low step 100/100 server 16.1s dec 0.8s dev 4.66e-09
+{
+ "P": 21,
+ "steps": 100,
+ "seed": 0,
+ "z": 0.0,
+ "packed": true,
+ "N": 3843,
+ "d": 39,
+ "ring_dim": 32768,
+ "levels": 7,
+ "batch": 8192,
+ "openfhe": "1.6.1.0",
+ "phase0_keygen": {
+  "pk_chain_s": 0.33480000495910645,
+  "relin_key_s": 1.616999864578247,
+  "sum_keys_s": 6.184857130050659
+ },
+ "phase2_data_upload_s": 1.087193489074707,
+ "worst_dev": 6.272780794791544e-09,
+ "eps": 0.0
+}

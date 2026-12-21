@@ -1,0 +1,9 @@
+# Exact versions used for every number in the paper (Python 3.13.18, 4 CPU threads).
+# CKKS numerics depend on the library versions, so pin them when reproducing.
+numpy==2.5.3
+scikit-learn==1.10.0
+scipy==1.18.1
+xlrd==2.0.2
+matplotlib==3.11.2
+tenseal==0.3.18
+openfhe==1.6.1.1.24.4

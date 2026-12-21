@@ -1,0 +1,32 @@
+keygen {"pk_chain_s": 0.31847167015075684, "relin_key_s": 1.6424918174743652, "sum_keys_s": 5.3851494789123535}
+data upload 0.8s
+high step 1/5 server 13.0s dec 131.4s dev 4.47e-10
+high step 2/5 server 12.6s dec 133.9s dev 1.23e-09
+high step 3/5 server 14.6s dec 128.8s dev 7.10e-10
+high step 4/5 server 13.8s dec 133.3s dev 1.63e-09
+high step 5/5 server 13.5s dec 130.6s dev 1.15e-09
+low step 1/5 server 14.2s dec 129.2s dev 1.41e-09
+low step 2/5 server 12.6s dec 129.0s dev 2.03e-09
+low step 3/5 server 12.7s dec 129.3s dev 1.69e-09
+low step 4/5 server 14.4s dec 131.2s dev 2.26e-09
+low step 5/5 server 13.2s dec 132.5s dev 2.87e-09
+{
+ "P": 21,
+ "steps": 5,
+ "seed": 0,
+ "z": 0.0,
+ "N": 3843,
+ "d": 39,
+ "ring_dim": 32768,
+ "levels": 6,
+ "batch": 8192,
+ "openfhe": "1.6.1.0",
+ "phase0_keygen": {
+  "pk_chain_s": 0.31847167015075684,
+  "relin_key_s": 1.6424918174743652,
+  "sum_keys_s": 5.3851494789123535
+ },
+ "phase2_data_upload_s": 0.8300108909606934,
+ "worst_dev": 2.8668536988796234e-09,
+ "eps": 0.0
+}

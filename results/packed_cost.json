@@ -1,0 +1,14 @@
+{
+ "ring_degree": 16384,
+ "levels": 6,
+ "slots": 8192,
+ "n_weight_entries": 160,
+ "bytes_per_ciphertext": 1449368,
+ "mb_upload_unpacked_step": 231.89888,
+ "mb_upload_packed_step": 1.449522,
+ "sec_extract_per_entry": 0.19711318016052246,
+ "sec_extract_per_step": 31.538108825683594,
+ "reps": 5,
+ "tenseal": "0.3.18",
+ "upload_reduction_factor": 159.98300129284
+}

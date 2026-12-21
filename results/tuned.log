@@ -1,0 +1,6 @@
+seed 0 hgb_default=0.562 grid=0.566 grid_thr=0.604 joint=0.620 no_inr=0.610 (111s)
+seed 1 hgb_default=0.535 grid=0.541 grid_thr=0.566 joint=0.594 no_inr=0.607 (219s)
+seed 2 hgb_default=0.549 grid=0.556 grid_thr=0.602 joint=0.607 no_inr=0.607 (326s)
+seed 3 hgb_default=0.560 grid=0.579 grid_thr=0.600 joint=0.623 no_inr=0.606 (433s)
+seed 4 hgb_default=0.550 grid=0.543 grid_thr=0.579 joint=0.586 no_inr=0.601 (541s)
+wrote results/tuned.json 541s

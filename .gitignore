@@ -1,0 +1,5 @@
+data_raw/*.xls
+data_raw/*.xlsx
+results/warfarin_clean.npz
+__pycache__/
+*.pyc

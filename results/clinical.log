@@ -1,0 +1,165 @@
+/usr/local/lib/python3.13/site-packages/sklearn/linear_model/_logistic.py:1556: FutureWarning: 'C' was deprecated in version 1.10 and will be removed in 1.14. Use alpha instead. Note that setting the new parameter alpha=1/C gives the same results as the old C. You can avoid this warning by setting alpha and leaving C to its default.
+  warnings.warn(depr_msg, FutureWarning)
+seed 0 majority=0.250 alone=0.522 avgloc=0.585 fedavg_E1=0.613 fedavg_E5=0.593 fedavg_E20=0.561 joint=0.620 logreg=0.576 joint_narrowgrid=0.609 alone_narrowgrid=0.525 joint_clinical_only=0.518 alone_clinical_only=0.457 iwpc_pharmacogenetic=0.567 iwpc_clinical=0.428
+/usr/local/lib/python3.13/site-packages/sklearn/linear_model/_logistic.py:1556: FutureWarning: 'C' was deprecated in version 1.10 and will be removed in 1.14. Use alpha instead. Note that setting the new parameter alpha=1/C gives the same results as the old C. You can avoid this warning by setting alpha and leaving C to its default.
+  warnings.warn(depr_msg, FutureWarning)
+seed 1 majority=0.250 alone=0.575 avgloc=0.552 fedavg_E1=0.593 fedavg_E5=0.592 fedavg_E20=0.560 joint=0.594 logreg=0.579 joint_narrowgrid=0.595 alone_narrowgrid=0.590 joint_clinical_only=0.555 alone_clinical_only=0.521 iwpc_pharmacogenetic=0.559 iwpc_clinical=0.465
+/usr/local/lib/python3.13/site-packages/sklearn/linear_model/_logistic.py:1556: FutureWarning: 'C' was deprecated in version 1.10 and will be removed in 1.14. Use alpha instead. Note that setting the new parameter alpha=1/C gives the same results as the old C. You can avoid this warning by setting alpha and leaving C to its default.
+  warnings.warn(depr_msg, FutureWarning)
+seed 2 majority=0.250 alone=0.531 avgloc=0.558 fedavg_E1=0.608 fedavg_E5=0.588 fedavg_E20=0.554 joint=0.607 logreg=0.594 joint_narrowgrid=0.610 alone_narrowgrid=0.542 joint_clinical_only=0.532 alone_clinical_only=0.508 iwpc_pharmacogenetic=0.560 iwpc_clinical=0.435
+/usr/local/lib/python3.13/site-packages/sklearn/linear_model/_logistic.py:1556: FutureWarning: 'C' was deprecated in version 1.10 and will be removed in 1.14. Use alpha instead. Note that setting the new parameter alpha=1/C gives the same results as the old C. You can avoid this warning by setting alpha and leaving C to its default.
+  warnings.warn(depr_msg, FutureWarning)
+seed 3 majority=0.250 alone=0.565 avgloc=0.571 fedavg_E1=0.627 fedavg_E5=0.587 fedavg_E20=0.577 joint=0.623 logreg=0.559 joint_narrowgrid=0.619 alone_narrowgrid=0.561 joint_clinical_only=0.537 alone_clinical_only=0.469 iwpc_pharmacogenetic=0.534 iwpc_clinical=0.460
+/usr/local/lib/python3.13/site-packages/sklearn/linear_model/_logistic.py:1556: FutureWarning: 'C' was deprecated in version 1.10 and will be removed in 1.14. Use alpha instead. Note that setting the new parameter alpha=1/C gives the same results as the old C. You can avoid this warning by setting alpha and leaving C to its default.
+  warnings.warn(depr_msg, FutureWarning)
+seed 4 majority=0.250 alone=0.541 avgloc=0.562 fedavg_E1=0.589 fedavg_E5=0.596 fedavg_E20=0.575 joint=0.586 logreg=0.565 joint_narrowgrid=0.593 alone_narrowgrid=0.539 joint_clinical_only=0.553 alone_clinical_only=0.465 iwpc_pharmacogenetic=0.554 iwpc_clinical=0.442
+{
+ "majority": {
+  "mean": 0.2503,
+  "sd": 0.0
+ },
+ "alone": {
+  "mean": 0.5468,
+  "sd": 0.0202
+ },
+ "avgloc": {
+  "mean": 0.5656,
+  "sd": 0.0117
+ },
+ "fedavg_E1": {
+  "mean": 0.6061,
+  "sd": 0.0138
+ },
+ "fedavg_E5": {
+  "mean": 0.5911,
+  "sd": 0.0032
+ },
+ "fedavg_E20": {
+  "mean": 0.5653,
+  "sd": 0.0092
+ },
+ "joint": {
+  "mean": 0.6059,
+  "sd": 0.0143
+ },
+ "logreg": {
+  "mean": 0.5744,
+  "sd": 0.0121
+ },
+ "joint_narrowgrid": {
+  "mean": 0.6053,
+  "sd": 0.0098
+ },
+ "alone_narrowgrid": {
+  "mean": 0.5514,
+  "sd": 0.0226
+ },
+ "joint_clinical_only": {
+  "mean": 0.5392,
+  "sd": 0.0138
+ },
+ "alone_clinical_only": {
+  "mean": 0.4841,
+  "sd": 0.0254
+ },
+ "iwpc_pharmacogenetic": {
+  "mean": 0.555,
+  "sd": 0.0114
+ },
+ "iwpc_clinical": {
+  "mean": 0.4459,
+  "sd": 0.0143
+ }
+}
+{
+ "joint_vs_alone": {
+  "mean_diff": 0.05911574078162285,
+  "ci95": [
+   0.021787616983274034,
+   0.09644386457997167
+  ],
+  "t": 4.3969959492188195,
+  "p": 0.011718561940789463,
+  "cohens_dz": 1.9663963677834895
+ },
+ "joint_vs_avgloc": {
+  "mean_diff": 0.040285037782784715,
+  "ci95": [
+   0.026541212338971443,
+   0.05402886322659799
+  ],
+  "t": 8.138141481931383,
+  "p": 0.0012403703811433373,
+  "cohens_dz": 3.6394875124930857
+ },
+ "joint_vs_fedavg_E1": {
+  "mean_diff": -0.00014571458643537484,
+  "ci95": [
+   -0.005514630658912255,
+   0.005223201486041505
+  ],
+  "t": -0.07535386003487567,
+  "p": 0.9435513608824984,
+  "cohens_dz": -0.03369927067320373
+ },
+ "joint_vs_fedavg_E5": {
+  "mean_diff": 0.01485843669359519,
+  "ci95": [
+   -0.008205321972596368,
+   0.03792219535978675
+  ],
+  "t": 1.7886778311332252,
+  "p": 0.14817861288844,
+  "cohens_dz": 0.7999210440090917
+ },
+ "joint_vs_fedavg_E20": {
+  "mean_diff": 0.04061041599000696,
+  "ci95": [
+   0.016928036012552647,
+   0.06429279596746128
+  ],
+  "t": 4.761032919953222,
+  "p": 0.00889844386193494,
+  "cohens_dz": 2.1291986503143105
+ },
+ "fedavg_E1_vs_avgloc": {
+  "mean_diff": 0.04043075236922009,
+  "ci95": [
+   0.024405335188649777,
+   0.05645616954979041
+  ],
+  "t": 7.004732747368658,
+  "p": 0.002186584104741977,
+  "cohens_dz": 3.1326117172243184
+ },
+ "joint_vs_joint_clinical_only": {
+  "mean_diff": 0.06674167341252238,
+  "ci95": [
+   0.029580576831177895,
+   0.10390276999386686
+  ],
+  "t": 4.986521106913017,
+  "p": 0.00756227908159898,
+  "cohens_dz": 2.2300400331844883
+ },
+ "joint_vs_iwpc_pharmacogenetic": {
+  "mean_diff": 0.05090145560829602,
+  "ci95": [
+   0.022432186736486674,
+   0.07937072448010538
+  ],
+  "t": 4.964128088692796,
+  "p": 0.007683503920481757,
+  "cohens_dz": 2.2200255709698147
+ },
+ "joint_vs_logreg": {
+  "mean_diff": 0.03155281320505794,
+  "ci95": [
+   0.004090570587345431,
+   0.05901505582277045
+  ],
+  "t": 3.190003635096445,
+  "p": 0.033216108253782725,
+  "cohens_dz": 1.426612995244915
+ }
+}

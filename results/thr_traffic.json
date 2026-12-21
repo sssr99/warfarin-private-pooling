@@ -1,0 +1,23 @@
+{
+ "openfhe": "1.6.2.0",
+ "ring_dim": 32768,
+ "levels": 7,
+ "slots": 8192,
+ "scaling_mod_size": 40,
+ "first_mod_size": 60,
+ "security": "HEStd_128_classic",
+ "bytes_per_ciphertext_fresh": 4720291,
+ "bytes_per_ciphertext_by_level_consumed": {
+  "1": 4196337,
+  "2": 3671951,
+  "3": 3147581,
+  "4": 2623195,
+  "5": 2098809,
+  "6": 1574439,
+  "7": 1050053
+ },
+ "n_weight_entries": 160,
+ "mb_upload_packed_step": 4.720291,
+ "mb_upload_unpacked_step": 755.24656,
+ "runtime_s": 0.19693279266357422
+}
