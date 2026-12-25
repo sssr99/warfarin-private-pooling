@@ -1,4 +1,4 @@
-# What private pooling buys across 21 real clinical sites, and why encrypted training is not how to buy it
+# Encrypted training is not how to buy private pooling: a threshold-CKKS system priced against secure aggregation on 21 real clinical sites
 
 Code, stored result files and the table pipeline for the paper of the same name (ISMB/ECCB 2027
 submission).
@@ -54,6 +54,8 @@ python3 -I code/pilot.py results/warfarin_clean.npz \
         results/pilot.json 5
 python3 -I code/exp_clinical_warf.py \
         results/warfarin_clean.npz results/clinical.json 20
+python3 -I code/exp_clinical_warf.py \
+        results/warfarin_clean.npz results/clinical_fresh.json 20 20
 python3 -I code/exp_extra_warf.py \
         results/warfarin_clean.npz results/extra.json 20
 python3 -I code/exp_tuned_warf.py \
@@ -70,6 +72,15 @@ python3 -I code/he_threshold_e2e.py \
         results/warfarin_clean.npz \
         results/threshold/e2e_P21_s100_packed.json \
         21 100 0 0 1 7
+for r in 1 2 3; do
+  python3 -I code/he_threshold_e2e.py \
+        results/warfarin_clean.npz \
+        results/timing_repeats/e2e_P21_s3_packed_rep$r.json \
+        21 3 0 0 1 7
+  python3 -I code/exp_secagg_cost_warf.py \
+        results/warfarin_clean.npz \
+        results/timing_repeats/secagg_cost_rep$r.json
+done
 bash      code/run_he_warfarin.sh
 python3 -I code/privacy_attacks_warf.py inv \
         results/attacks/inversion.json 5
@@ -135,6 +146,12 @@ under the pinned 1.6.1 it gives the same ciphertext sizes byte for byte.
 | `privacy_attacks_warf.py` | genotype inversion, membership inference, the privacy curve, record identification |
 | `fig_privacy_warf.py` | the privacy-accuracy figure |
 | `make_tables_warf.py` | every LaTeX table and fact macro the paper uses |
+
+The loop above is the repeatability check behind Table S13: both sides of the cost ratio
+re-measured three times, on a second machine of the same shape as the one the paper's timings
+come from. `results/timing_repeats/README.txt` records that machine. If the directory is absent
+`make_tables_warf.py` simply emits no `\frepeat*` macro and the supplement paragraph that uses
+them is not built, so the rest of the pipeline is unaffected.
 
 ## Citing the data
 
