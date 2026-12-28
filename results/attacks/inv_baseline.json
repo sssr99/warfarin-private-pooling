@@ -1,0 +1,2162 @@
+{
+ "tests": {
+  "CYP2C9": {
+   "inv_flat_vs_marginal": {
+    "mean_diff": -0.0011893846803965103,
+    "ci95": [
+     -0.0029969915755178045,
+     0.0006182222147247838
+    ],
+    "t": -1.826869151139493,
+    "p": 0.14174180001267103
+   },
+   "model_free_vs_marginal": {
+    "mean_diff": 0.0002389486260454099,
+    "ci95": [
+     -0.00042447911713210644,
+     0.0009023763692229262
+    ],
+    "t": 1.0,
+    "p": 0.37390096630005887
+   },
+   "inv_cond_vs_model_free": {
+    "mean_diff": -0.0016495038756913383,
+    "ci95": [
+     -0.007671703915190995,
+     0.004372696163808319
+    ],
+    "t": -0.7604790494552395,
+    "p": 0.4893275911098895
+   },
+   "inv_flat_vs_model_free": {
+    "mean_diff": -0.0014283333064419202,
+    "ci95": [
+     -0.003622155322370183,
+     0.0007654887094863422
+    ],
+    "t": -1.807662147826365,
+    "p": 0.1449407585522563
+   },
+   "inv_cond_vs_inv_flat": {
+    "mean_diff": -0.00022117056924941814,
+    "ci95": [
+     -0.006241415658449057,
+     0.0057990745199502204
+    ],
+    "t": -0.10200048923390158,
+    "p": 0.923664997612541
+   }
+  },
+  "VKORC1_-1639": {
+   "inv_flat_vs_marginal": {
+    "mean_diff": 0.15278866560316734,
+    "ci95": [
+     0.12622313126676105,
+     0.17935419993957363
+    ],
+    "t": 15.968409946953932,
+    "p": 8.99154857069563e-05
+   },
+   "model_free_vs_marginal": {
+    "mean_diff": 0.29018787013697,
+    "ci95": [
+     0.2770008252505695,
+     0.3033749150233705
+    ],
+    "t": 61.09713727147883,
+    "p": 4.2982589625104185e-07
+   },
+   "inv_cond_vs_model_free": {
+    "mean_diff": 0.0012578814919416593,
+    "ci95": [
+     -0.006529703487934427,
+     0.009045466471817745
+    ],
+    "t": 0.4484623821435189,
+    "p": 0.6770400629837587
+   },
+   "inv_flat_vs_model_free": {
+    "mean_diff": -0.13739920453380267,
+    "ci95": [
+     -0.163771043394907,
+     -0.11102736567269834
+    ],
+    "t": -14.465481565208242,
+    "p": 0.00013277255395513198
+   },
+   "inv_cond_vs_inv_flat": {
+    "mean_diff": 0.1386570860257443,
+    "ci95": [
+     0.11210283675653986,
+     0.16521133529494877
+    ],
+    "t": 14.49763402814892,
+    "p": 0.00013161687309290018
+   }
+  }
+ },
+ "meta": {
+  "what": "model-free baseline for the genotype inversion attack",
+  "known_to_adversary": "non-genetic covariates and the patient own dose class; NOT the model",
+  "withheld": "both genes one-hot columns and their missing indicators",
+  "selection": "strongest of class_only/logistic/trees on validation rows",
+  "seeds": 5
+ },
+ "runs": [
+  {
+   "gene": "VKORC1_-1639",
+   "seed": 0,
+   "k": 3,
+   "n_targets": 637,
+   "n_train": 2806,
+   "prior": [
+    0.2886671418389166,
+    0.349607982893799,
+    0.3617248752672844
+   ],
+   "marginal": {
+    "accuracy": 0.3751962323390895,
+    "balanced_accuracy": 0.3333333333333333,
+    "per_genotype": {
+     "vkorc1_1639_GG": {
+      "n": 182,
+      "recall": 0.0
+     },
+     "vkorc1_1639_AG": {
+      "n": 216,
+      "recall": 0.0
+     },
+     "vkorc1_1639_AA": {
+      "n": 239,
+      "recall": 1.0
+     }
+    },
+    "val_accuracy": 0.3609271523178808
+   },
+   "class_only": {
+    "accuracy": 0.5306122448979592,
+    "balanced_accuracy": 0.5201989562170873,
+    "per_genotype": {
+     "vkorc1_1639_GG": {
+      "n": 182,
+      "recall": 0.3241758241758242
+     },
+     "vkorc1_1639_AG": {
+      "n": 216,
+      "recall": 0.7175925925925926
+     },
+     "vkorc1_1639_AA": {
+      "n": 239,
+      "recall": 0.5188284518828452
+     }
+    },
+    "val_accuracy": 0.5082781456953642,
+    "map": [
+     2,
+     1,
+     0
+    ]
+   },
+   "logistic": {
+    "accuracy": 0.6640502354788069,
+    "balanced_accuracy": 0.6555741316898918,
+    "per_genotype": {
+     "vkorc1_1639_GG": {
+      "n": 182,
+      "recall": 0.5769230769230769
+     },
+     "vkorc1_1639_AG": {
+      "n": 216,
+      "recall": 0.6157407407407407
+     },
+     "vkorc1_1639_AA": {
+      "n": 239,
+      "recall": 0.7740585774058577
+     }
+    },
+    "val_accuracy": 0.6589403973509934
+   },
+   "trees": {
+    "accuracy": 0.6326530612244898,
+    "balanced_accuracy": 0.6264484134079671,
+    "per_genotype": {
+     "vkorc1_1639_GG": {
+      "n": 182,
+      "recall": 0.6043956043956044
+     },
+     "vkorc1_1639_AG": {
+      "n": 216,
+      "recall": 0.5092592592592593
+     },
+     "vkorc1_1639_AA": {
+      "n": 239,
+      "recall": 0.7656903765690377
+     }
+    },
+    "val_accuracy": 0.6440397350993378
+   },
+   "logistic_noclass": {
+    "accuracy": 0.6059654631083202,
+    "balanced_accuracy": 0.5875464545269288,
+    "per_genotype": {
+     "vkorc1_1639_GG": {
+      "n": 182,
+      "recall": 0.3516483516483517
+     },
+     "vkorc1_1639_AG": {
+      "n": 216,
+      "recall": 0.6620370370370371
+     },
+     "vkorc1_1639_AA": {
+      "n": 239,
+      "recall": 0.7489539748953975
+     }
+    },
+    "val_accuracy": 0.6258278145695364
+   },
+   "inv_flat": {
+    "accuracy": 0.5416012558869702,
+    "balanced_accuracy": 0.5331505237362978,
+    "per_genotype": {
+     "vkorc1_1639_GG": {
+      "n": 182,
+      "recall": 0.37362637362637363
+     },
+     "vkorc1_1639_AG": {
+      "n": 216,
+      "recall": 0.6944444444444444
+     },
+     "vkorc1_1639_AA": {
+      "n": 239,
+      "recall": 0.5313807531380753
+     }
+    },
+    "scale": 3.394242137175293
+   },
+   "inv_cond": {
+    "accuracy": 0.673469387755102,
+    "balanced_accuracy": 0.6630861841810237,
+    "per_genotype": {
+     "vkorc1_1639_GG": {
+      "n": 182,
+      "recall": 0.554945054945055
+     },
+     "vkorc1_1639_AG": {
+      "n": 216,
+      "recall": 0.6435185185185185
+     },
+     "vkorc1_1639_AA": {
+      "n": 239,
+      "recall": 0.7907949790794979
+     }
+    },
+    "scale": 3.394242137175293
+   },
+   "model_free": {
+    "chosen": "logistic",
+    "selected_on": "validation accuracy",
+    "family": [
+     "class_only",
+     "logistic",
+     "trees"
+    ],
+    "accuracy": 0.6640502354788069,
+    "balanced_accuracy": 0.6555741316898918
+   },
+   "runtime_s": 7.8
+  },
+  {
+   "gene": "VKORC1_-1639",
+   "seed": 1,
+   "k": 3,
+   "n_targets": 625,
+   "n_train": 2824,
+   "prior": [
+    0.29390934844192634,
+    0.34490084985835695,
+    0.3611898016997167
+   ],
+   "marginal": {
+    "accuracy": 0.3648,
+    "balanced_accuracy": 0.3333333333333333,
+    "per_genotype": {
+     "vkorc1_1639_GG": {
+      "n": 168,
+      "recall": 0.0
+     },
+     "vkorc1_1639_AG": {
+      "n": 229,
+      "recall": 0.0
+     },
+     "vkorc1_1639_AA": {
+      "n": 228,
+      "recall": 1.0
+     }
+    },
+    "val_accuracy": 0.3745819397993311
+   },
+   "class_only": {
+    "accuracy": 0.5184,
+    "balanced_accuracy": 0.49985863494252375,
+    "per_genotype": {
+     "vkorc1_1639_GG": {
+      "n": 168,
+      "recall": 0.30952380952380953
+     },
+     "vkorc1_1639_AG": {
+      "n": 229,
+      "recall": 0.6681222707423581
+     },
+     "vkorc1_1639_AA": {
+      "n": 228,
+      "recall": 0.5219298245614035
+     }
+    },
+    "val_accuracy": 0.5,
+    "map": [
+     2,
+     1,
+     0
+    ]
+   },
+   "logistic": {
+    "accuracy": 0.6688,
+    "balanced_accuracy": 0.6603234797328109,
+    "per_genotype": {
+     "vkorc1_1639_GG": {
+      "n": 168,
+      "recall": 0.5714285714285714
+     },
+     "vkorc1_1639_AG": {
+      "n": 229,
+      "recall": 0.6244541484716157
+     },
+     "vkorc1_1639_AA": {
+      "n": 228,
+      "recall": 0.7850877192982456
+     }
+    },
+    "val_accuracy": 0.6672240802675585
+   },
+   "trees": {
+    "accuracy": 0.632,
+    "balanced_accuracy": 0.6268509702203106,
+    "per_genotype": {
+     "vkorc1_1639_GG": {
+      "n": 168,
+      "recall": 0.5714285714285714
+     },
+     "vkorc1_1639_AG": {
+      "n": 229,
+      "recall": 0.519650655021834
+     },
+     "vkorc1_1639_AA": {
+      "n": 228,
+      "recall": 0.7894736842105263
+     }
+    },
+    "val_accuracy": 0.6354515050167224
+   },
+   "logistic_noclass": {
+    "accuracy": 0.6256,
+    "balanced_accuracy": 0.6024919467518871,
+    "per_genotype": {
+     "vkorc1_1639_GG": {
+      "n": 168,
+      "recall": 0.3630952380952381
+     },
+     "vkorc1_1639_AG": {
+      "n": 229,
+      "recall": 0.6812227074235808
+     },
+     "vkorc1_1639_AA": {
+      "n": 228,
+      "recall": 0.7631578947368421
+     }
+    },
+    "val_accuracy": 0.617056856187291
+   },
+   "inv_flat": {
+    "accuracy": 0.5104,
+    "balanced_accuracy": 0.49523599756304887,
+    "per_genotype": {
+     "vkorc1_1639_GG": {
+      "n": 168,
+      "recall": 0.3392857142857143
+     },
+     "vkorc1_1639_AG": {
+      "n": 229,
+      "recall": 0.6157205240174672
+     },
+     "vkorc1_1639_AA": {
+      "n": 228,
+      "recall": 0.5307017543859649
+     }
+    },
+    "scale": 3.394242137175293
+   },
+   "inv_cond": {
+    "accuracy": 0.672,
+    "balanced_accuracy": 0.6601018558039932,
+    "per_genotype": {
+     "vkorc1_1639_GG": {
+      "n": 168,
+      "recall": 0.5357142857142857
+     },
+     "vkorc1_1639_AG": {
+      "n": 229,
+      "recall": 0.6331877729257642
+     },
+     "vkorc1_1639_AA": {
+      "n": 228,
+      "recall": 0.8114035087719298
+     }
+    },
+    "scale": 3.394242137175293
+   },
+   "model_free": {
+    "chosen": "logistic",
+    "selected_on": "validation accuracy",
+    "family": [
+     "class_only",
+     "logistic",
+     "trees"
+    ],
+    "accuracy": 0.6688,
+    "balanced_accuracy": 0.6603234797328109
+   },
+   "runtime_s": 0.6
+  },
+  {
+   "gene": "VKORC1_-1639",
+   "seed": 2,
+   "k": 3,
+   "n_targets": 608,
+   "n_train": 2831,
+   "prior": [
+    0.2829388908512893,
+    0.3507594489579654,
+    0.36630166019074534
+   ],
+   "marginal": {
+    "accuracy": 0.3536184210526316,
+    "balanced_accuracy": 0.3333333333333333,
+    "per_genotype": {
+     "vkorc1_1639_GG": {
+      "n": 195,
+      "recall": 0.0
+     },
+     "vkorc1_1639_AG": {
+      "n": 198,
+      "recall": 0.0
+     },
+     "vkorc1_1639_AA": {
+      "n": 215,
+      "recall": 1.0
+     }
+    },
+    "val_accuracy": 0.3618421052631579
+   },
+   "class_only": {
+    "accuracy": 0.48519736842105265,
+    "balanced_accuracy": 0.4823795498214103,
+    "per_genotype": {
+     "vkorc1_1639_GG": {
+      "n": 195,
+      "recall": 0.26153846153846155
+     },
+     "vkorc1_1639_AG": {
+      "n": 198,
+      "recall": 0.6414141414141414
+     },
+     "vkorc1_1639_AA": {
+      "n": 215,
+      "recall": 0.5441860465116279
+     }
+    },
+    "val_accuracy": 0.5032894736842105,
+    "map": [
+     2,
+     1,
+     0
+    ]
+   },
+   "logistic": {
+    "accuracy": 0.6447368421052632,
+    "balanced_accuracy": 0.6393644254109371,
+    "per_genotype": {
+     "vkorc1_1639_GG": {
+      "n": 195,
+      "recall": 0.48717948717948717
+     },
+     "vkorc1_1639_AG": {
+      "n": 198,
+      "recall": 0.6262626262626263
+     },
+     "vkorc1_1639_AA": {
+      "n": 215,
+      "recall": 0.8046511627906977
+     }
+    },
+    "val_accuracy": 0.6447368421052632
+   },
+   "trees": {
+    "accuracy": 0.6200657894736842,
+    "balanced_accuracy": 0.6140233582094047,
+    "per_genotype": {
+     "vkorc1_1639_GG": {
+      "n": 195,
+      "recall": 0.5487179487179488
+     },
+     "vkorc1_1639_AG": {
+      "n": 198,
+      "recall": 0.47474747474747475
+     },
+     "vkorc1_1639_AA": {
+      "n": 215,
+      "recall": 0.8186046511627907
+     }
+    },
+    "val_accuracy": 0.6381578947368421
+   },
+   "logistic_noclass": {
+    "accuracy": 0.6052631578947368,
+    "balanced_accuracy": 0.5984532263602031,
+    "per_genotype": {
+     "vkorc1_1639_GG": {
+      "n": 195,
+      "recall": 0.3076923076923077
+     },
+     "vkorc1_1639_AG": {
+      "n": 198,
+      "recall": 0.696969696969697
+     },
+     "vkorc1_1639_AA": {
+      "n": 215,
+      "recall": 0.7906976744186046
+     }
+    },
+    "val_accuracy": 0.6233552631578947
+   },
+   "inv_flat": {
+    "accuracy": 0.48848684210526316,
+    "balanced_accuracy": 0.4857688392572113,
+    "per_genotype": {
+     "vkorc1_1639_GG": {
+      "n": 195,
+      "recall": 0.2923076923076923
+     },
+     "vkorc1_1639_AG": {
+      "n": 198,
+      "recall": 0.6161616161616161
+     },
+     "vkorc1_1639_AA": {
+      "n": 215,
+      "recall": 0.5488372093023256
+     }
+    },
+    "scale": 3.394242137175293
+   },
+   "inv_cond": {
+    "accuracy": 0.6463815789473685,
+    "balanced_accuracy": 0.6406262987658337,
+    "per_genotype": {
+     "vkorc1_1639_GG": {
+      "n": 195,
+      "recall": 0.4564102564102564
+     },
+     "vkorc1_1639_AG": {
+      "n": 198,
+      "recall": 0.6515151515151515
+     },
+     "vkorc1_1639_AA": {
+      "n": 215,
+      "recall": 0.813953488372093
+     }
+    },
+    "scale": 3.394242137175293
+   },
+   "model_free": {
+    "chosen": "logistic",
+    "selected_on": "validation accuracy",
+    "family": [
+     "class_only",
+     "logistic",
+     "trees"
+    ],
+    "accuracy": 0.6447368421052632,
+    "balanced_accuracy": 0.6393644254109371
+   },
+   "runtime_s": 0.6
+  },
+  {
+   "gene": "VKORC1_-1639",
+   "seed": 3,
+   "k": 3,
+   "n_targets": 639,
+   "n_train": 2794,
+   "prior": [
+    0.29312813171080887,
+    0.3418038654259127,
+    0.36506800286327845
+   ],
+   "marginal": {
+    "accuracy": 0.3568075117370892,
+    "balanced_accuracy": 0.3333333333333333,
+    "per_genotype": {
+     "vkorc1_1639_GG": {
+      "n": 189,
+      "recall": 0.0
+     },
+     "vkorc1_1639_AG": {
+      "n": 222,
+      "recall": 0.0
+     },
+     "vkorc1_1639_AA": {
+      "n": 228,
+      "recall": 1.0
+     }
+    },
+    "val_accuracy": 0.36482084690553745
+   },
+   "class_only": {
+    "accuracy": 0.5336463223787168,
+    "balanced_accuracy": 0.5231440713896854,
+    "per_genotype": {
+     "vkorc1_1639_GG": {
+      "n": 189,
+      "recall": 0.32275132275132273
+     },
+     "vkorc1_1639_AG": {
+      "n": 222,
+      "recall": 0.7072072072072072
+     },
+     "vkorc1_1639_AA": {
+      "n": 228,
+      "recall": 0.5394736842105263
+     }
+    },
+    "val_accuracy": 0.50814332247557,
+    "map": [
+     2,
+     1,
+     0
+    ]
+   },
+   "logistic": {
+    "accuracy": 0.6494522691705791,
+    "balanced_accuracy": 0.642529120599296,
+    "per_genotype": {
+     "vkorc1_1639_GG": {
+      "n": 189,
+      "recall": 0.5343915343915344
+     },
+     "vkorc1_1639_AG": {
+      "n": 222,
+      "recall": 0.6081081081081081
+     },
+     "vkorc1_1639_AA": {
+      "n": 228,
+      "recall": 0.7850877192982456
+     }
+    },
+    "val_accuracy": 0.6807817589576547
+   },
+   "trees": {
+    "accuracy": 0.6165884194053208,
+    "balanced_accuracy": 0.616452919084498,
+    "per_genotype": {
+     "vkorc1_1639_GG": {
+      "n": 189,
+      "recall": 0.6349206349206349
+     },
+     "vkorc1_1639_AG": {
+      "n": 222,
+      "recall": 0.481981981981982
+     },
+     "vkorc1_1639_AA": {
+      "n": 228,
+      "recall": 0.7324561403508771
+     }
+    },
+    "val_accuracy": 0.6074918566775245
+   },
+   "logistic_noclass": {
+    "accuracy": 0.5758998435054773,
+    "balanced_accuracy": 0.563073725354427,
+    "per_genotype": {
+     "vkorc1_1639_GG": {
+      "n": 189,
+      "recall": 0.3439153439153439
+     },
+     "vkorc1_1639_AG": {
+      "n": 222,
+      "recall": 0.6216216216216216
+     },
+     "vkorc1_1639_AA": {
+      "n": 228,
+      "recall": 0.7236842105263158
+     }
+    },
+    "val_accuracy": 0.6433224755700325
+   },
+   "inv_flat": {
+    "accuracy": 0.539906103286385,
+    "balanced_accuracy": 0.532019488159839,
+    "per_genotype": {
+     "vkorc1_1639_GG": {
+      "n": 189,
+      "recall": 0.3862433862433862
+     },
+     "vkorc1_1639_AG": {
+      "n": 222,
+      "recall": 0.6396396396396397
+     },
+     "vkorc1_1639_AA": {
+      "n": 228,
+      "recall": 0.5701754385964912
+     }
+    },
+    "scale": 3.394242137175293
+   },
+   "inv_cond": {
+    "accuracy": 0.6494522691705791,
+    "balanced_accuracy": 0.6411787727577202,
+    "per_genotype": {
+     "vkorc1_1639_GG": {
+      "n": 189,
+      "recall": 0.5079365079365079
+     },
+     "vkorc1_1639_AG": {
+      "n": 222,
+      "recall": 0.6261261261261262
+     },
+     "vkorc1_1639_AA": {
+      "n": 228,
+      "recall": 0.7894736842105263
+     }
+    },
+    "scale": 3.394242137175293
+   },
+   "model_free": {
+    "chosen": "logistic",
+    "selected_on": "validation accuracy",
+    "family": [
+     "class_only",
+     "logistic",
+     "trees"
+    ],
+    "accuracy": 0.6494522691705791,
+    "balanced_accuracy": 0.642529120599296
+   },
+   "runtime_s": 0.6
+  },
+  {
+   "gene": "VKORC1_-1639",
+   "seed": 4,
+   "k": 3,
+   "n_targets": 627,
+   "n_train": 2815,
+   "prior": [
+    0.29449378330373,
+    0.3502664298401421,
+    0.3552397868561279
+   ],
+   "marginal": {
+    "accuracy": 0.3827751196172249,
+    "balanced_accuracy": 0.3333333333333333,
+    "per_genotype": {
+     "vkorc1_1639_GG": {
+      "n": 182,
+      "recall": 0.0
+     },
+     "vkorc1_1639_AG": {
+      "n": 205,
+      "recall": 0.0
+     },
+     "vkorc1_1639_AA": {
+      "n": 240,
+      "recall": 1.0
+     }
+    },
+    "val_accuracy": 0.3834710743801653
+   },
+   "class_only": {
+    "accuracy": 0.5167464114832536,
+    "balanced_accuracy": 0.5093436373924178,
+    "per_genotype": {
+     "vkorc1_1639_GG": {
+      "n": 182,
+      "recall": 0.31868131868131866
+     },
+     "vkorc1_1639_AG": {
+      "n": 205,
+      "recall": 0.6926829268292682
+     },
+     "vkorc1_1639_AA": {
+      "n": 240,
+      "recall": 0.5166666666666667
+     }
+    },
+    "val_accuracy": 0.515702479338843,
+    "map": [
+     2,
+     1,
+     0
+    ]
+   },
+   "logistic": {
+    "accuracy": 0.6570972886762361,
+    "balanced_accuracy": 0.6466303344352125,
+    "per_genotype": {
+     "vkorc1_1639_GG": {
+      "n": 182,
+      "recall": 0.5439560439560439
+     },
+     "vkorc1_1639_AG": {
+      "n": 205,
+      "recall": 0.6292682926829268
+     },
+     "vkorc1_1639_AA": {
+      "n": 240,
+      "recall": 0.7666666666666667
+     }
+    },
+    "val_accuracy": 0.6644628099173554
+   },
+   "trees": {
+    "accuracy": 0.5917065390749602,
+    "balanced_accuracy": 0.5811020280532476,
+    "per_genotype": {
+     "vkorc1_1639_GG": {
+      "n": 182,
+      "recall": 0.510989010989011
+     },
+     "vkorc1_1639_AG": {
+      "n": 205,
+      "recall": 0.5073170731707317
+     },
+     "vkorc1_1639_AA": {
+      "n": 240,
+      "recall": 0.725
+     }
+    },
+    "val_accuracy": 0.6231404958677685
+   },
+   "logistic_noclass": {
+    "accuracy": 0.5901116427432217,
+    "balanced_accuracy": 0.5738962595669913,
+    "per_genotype": {
+     "vkorc1_1639_GG": {
+      "n": 182,
+      "recall": 0.36813186813186816
+     },
+     "vkorc1_1639_AG": {
+      "n": 205,
+      "recall": 0.624390243902439
+     },
+     "vkorc1_1639_AA": {
+      "n": 240,
+      "recall": 0.7291666666666666
+     }
+    },
+    "val_accuracy": 0.6132231404958678
+   },
+   "inv_flat": {
+    "accuracy": 0.5167464114832536,
+    "balanced_accuracy": 0.5116039786771495,
+    "per_genotype": {
+     "vkorc1_1639_GG": {
+      "n": 182,
+      "recall": 0.3791208791208791
+     },
+     "vkorc1_1639_AG": {
+      "n": 205,
+      "recall": 0.6390243902439025
+     },
+     "vkorc1_1639_AA": {
+      "n": 240,
+      "recall": 0.5166666666666667
+     }
+    },
+    "scale": 3.394242137175293
+   },
+   "inv_cond": {
+    "accuracy": 0.6491228070175439,
+    "balanced_accuracy": 0.6364926739926741,
+    "per_genotype": {
+     "vkorc1_1639_GG": {
+      "n": 182,
+      "recall": 0.521978021978022
+     },
+     "vkorc1_1639_AG": {
+      "n": 205,
+      "recall": 0.6
+     },
+     "vkorc1_1639_AA": {
+      "n": 240,
+      "recall": 0.7875
+     }
+    },
+    "scale": 3.394242137175293
+   },
+   "model_free": {
+    "chosen": "logistic",
+    "selected_on": "validation accuracy",
+    "family": [
+     "class_only",
+     "logistic",
+     "trees"
+    ],
+    "accuracy": 0.6570972886762361,
+    "balanced_accuracy": 0.6466303344352125
+   },
+   "runtime_s": 0.6
+  },
+  {
+   "gene": "CYP2C9",
+   "seed": 0,
+   "k": 6,
+   "n_targets": 839,
+   "n_train": 3750,
+   "prior": [
+    0.7581333333333333,
+    0.12666666666666668,
+    0.09066666666666667,
+    0.009866666666666666,
+    0.010933333333333333,
+    0.0037333333333333333
+   ],
+   "marginal": {
+    "accuracy": 0.7497020262216925,
+    "balanced_accuracy": 0.16666666666666666,
+    "per_genotype": {
+     "cyp2c9_s1s1": {
+      "n": 629,
+      "recall": 1.0
+     },
+     "cyp2c9_s1s2": {
+      "n": 113,
+      "recall": 0.0
+     },
+     "cyp2c9_s1s3": {
+      "n": 74,
+      "recall": 0.0
+     },
+     "cyp2c9_s2s2": {
+      "n": 10,
+      "recall": 0.0
+     },
+     "cyp2c9_s2s3": {
+      "n": 12,
+      "recall": 0.0
+     },
+     "cyp2c9_s3s3": {
+      "n": 1,
+      "recall": 0.0
+     }
+    },
+    "val_accuracy": 0.7428214731585518
+   },
+   "class_only": {
+    "accuracy": 0.7497020262216925,
+    "balanced_accuracy": 0.16666666666666666,
+    "per_genotype": {
+     "cyp2c9_s1s1": {
+      "n": 629,
+      "recall": 1.0
+     },
+     "cyp2c9_s1s2": {
+      "n": 113,
+      "recall": 0.0
+     },
+     "cyp2c9_s1s3": {
+      "n": 74,
+      "recall": 0.0
+     },
+     "cyp2c9_s2s2": {
+      "n": 10,
+      "recall": 0.0
+     },
+     "cyp2c9_s2s3": {
+      "n": 12,
+      "recall": 0.0
+     },
+     "cyp2c9_s3s3": {
+      "n": 1,
+      "recall": 0.0
+     }
+    },
+    "val_accuracy": 0.7428214731585518,
+    "map": [
+     0,
+     0,
+     0
+    ]
+   },
+   "logistic": {
+    "accuracy": 0.7485101311084624,
+    "balanced_accuracy": 0.1664016958134605,
+    "per_genotype": {
+     "cyp2c9_s1s1": {
+      "n": 629,
+      "recall": 0.9984101748807631
+     },
+     "cyp2c9_s1s2": {
+      "n": 113,
+      "recall": 0.0
+     },
+     "cyp2c9_s1s3": {
+      "n": 74,
+      "recall": 0.0
+     },
+     "cyp2c9_s2s2": {
+      "n": 10,
+      "recall": 0.0
+     },
+     "cyp2c9_s2s3": {
+      "n": 12,
+      "recall": 0.0
+     },
+     "cyp2c9_s3s3": {
+      "n": 1,
+      "recall": 0.0
+     }
+    },
+    "val_accuracy": 0.7428214731585518
+   },
+   "trees": {
+    "accuracy": 0.7079856972586412,
+    "balanced_accuracy": 0.17502145560448526,
+    "per_genotype": {
+     "cyp2c9_s1s1": {
+      "n": 629,
+      "recall": 0.9252782193958664
+     },
+     "cyp2c9_s1s2": {
+      "n": 113,
+      "recall": 0.07079646017699115
+     },
+     "cyp2c9_s1s3": {
+      "n": 74,
+      "recall": 0.05405405405405406
+     },
+     "cyp2c9_s2s2": {
+      "n": 10,
+      "recall": 0.0
+     },
+     "cyp2c9_s2s3": {
+      "n": 12,
+      "recall": 0.0
+     },
+     "cyp2c9_s3s3": {
+      "n": 1,
+      "recall": 0.0
+     }
+    },
+    "val_accuracy": 0.7153558052434457
+   },
+   "logistic_noclass": {
+    "accuracy": 0.7497020262216925,
+    "balanced_accuracy": 0.16666666666666666,
+    "per_genotype": {
+     "cyp2c9_s1s1": {
+      "n": 629,
+      "recall": 1.0
+     },
+     "cyp2c9_s1s2": {
+      "n": 113,
+      "recall": 0.0
+     },
+     "cyp2c9_s1s3": {
+      "n": 74,
+      "recall": 0.0
+     },
+     "cyp2c9_s2s2": {
+      "n": 10,
+      "recall": 0.0
+     },
+     "cyp2c9_s2s3": {
+      "n": 12,
+      "recall": 0.0
+     },
+     "cyp2c9_s3s3": {
+      "n": 1,
+      "recall": 0.0
+     }
+    },
+    "val_accuracy": 0.7428214731585518
+   },
+   "inv_flat": {
+    "accuracy": 0.7485101311084624,
+    "balanced_accuracy": 0.1664016958134605,
+    "per_genotype": {
+     "cyp2c9_s1s1": {
+      "n": 629,
+      "recall": 0.9984101748807631
+     },
+     "cyp2c9_s1s2": {
+      "n": 113,
+      "recall": 0.0
+     },
+     "cyp2c9_s1s3": {
+      "n": 74,
+      "recall": 0.0
+     },
+     "cyp2c9_s2s2": {
+      "n": 10,
+      "recall": 0.0
+     },
+     "cyp2c9_s2s3": {
+      "n": 12,
+      "recall": 0.0
+     },
+     "cyp2c9_s3s3": {
+      "n": 1,
+      "recall": 0.0
+     }
+    },
+    "scale": 3.394242137175293
+   },
+   "inv_cond": {
+    "accuracy": 0.7520858164481525,
+    "balanced_accuracy": 0.1771330153683095,
+    "per_genotype": {
+     "cyp2c9_s1s1": {
+      "n": 629,
+      "recall": 0.9952305246422893
+     },
+     "cyp2c9_s1s2": {
+      "n": 113,
+      "recall": 0.0
+     },
+     "cyp2c9_s1s3": {
+      "n": 74,
+      "recall": 0.06756756756756757
+     },
+     "cyp2c9_s2s2": {
+      "n": 10,
+      "recall": 0.0
+     },
+     "cyp2c9_s2s3": {
+      "n": 12,
+      "recall": 0.0
+     },
+     "cyp2c9_s3s3": {
+      "n": 1,
+      "recall": 0.0
+     }
+    },
+    "scale": 3.394242137175293
+   },
+   "model_free": {
+    "chosen": "class_only",
+    "selected_on": "validation accuracy",
+    "family": [
+     "class_only",
+     "logistic",
+     "trees"
+    ],
+    "accuracy": 0.7497020262216925,
+    "balanced_accuracy": 0.16666666666666666
+   },
+   "runtime_s": 1.1
+  },
+  {
+   "gene": "CYP2C9",
+   "seed": 1,
+   "k": 6,
+   "n_targets": 847,
+   "n_train": 3736,
+   "prior": [
+    0.7505353319057816,
+    0.1319593147751606,
+    0.09073875802997859,
+    0.011241970021413276,
+    0.011777301927194861,
+    0.003747323340471092
+   ],
+   "marginal": {
+    "accuracy": 0.7638724911452184,
+    "balanced_accuracy": 0.16666666666666666,
+    "per_genotype": {
+     "cyp2c9_s1s1": {
+      "n": 647,
+      "recall": 1.0
+     },
+     "cyp2c9_s1s2": {
+      "n": 104,
+      "recall": 0.0
+     },
+     "cyp2c9_s1s3": {
+      "n": 75,
+      "recall": 0.0
+     },
+     "cyp2c9_s2s2": {
+      "n": 7,
+      "recall": 0.0
+     },
+     "cyp2c9_s2s3": {
+      "n": 10,
+      "recall": 0.0
+     },
+     "cyp2c9_s3s3": {
+      "n": 4,
+      "recall": 0.0
+     }
+    },
+    "val_accuracy": 0.7633209417596035
+   },
+   "class_only": {
+    "accuracy": 0.7638724911452184,
+    "balanced_accuracy": 0.16666666666666666,
+    "per_genotype": {
+     "cyp2c9_s1s1": {
+      "n": 647,
+      "recall": 1.0
+     },
+     "cyp2c9_s1s2": {
+      "n": 104,
+      "recall": 0.0
+     },
+     "cyp2c9_s1s3": {
+      "n": 75,
+      "recall": 0.0
+     },
+     "cyp2c9_s2s2": {
+      "n": 7,
+      "recall": 0.0
+     },
+     "cyp2c9_s2s3": {
+      "n": 10,
+      "recall": 0.0
+     },
+     "cyp2c9_s3s3": {
+      "n": 4,
+      "recall": 0.0
+     }
+    },
+    "val_accuracy": 0.7633209417596035,
+    "map": [
+     0,
+     0,
+     0
+    ]
+   },
+   "logistic": {
+    "accuracy": 0.7650531286894924,
+    "balanced_accuracy": 0.1708535119354285,
+    "per_genotype": {
+     "cyp2c9_s1s1": {
+      "n": 647,
+      "recall": 0.9984544049459042
+     },
+     "cyp2c9_s1s2": {
+      "n": 104,
+      "recall": 0.0
+     },
+     "cyp2c9_s1s3": {
+      "n": 75,
+      "recall": 0.02666666666666667
+     },
+     "cyp2c9_s2s2": {
+      "n": 7,
+      "recall": 0.0
+     },
+     "cyp2c9_s2s3": {
+      "n": 10,
+      "recall": 0.0
+     },
+     "cyp2c9_s3s3": {
+      "n": 4,
+      "recall": 0.0
+     }
+    },
+    "val_accuracy": 0.7608426270136307
+   },
+   "trees": {
+    "accuracy": 0.7237308146399055,
+    "balanced_accuracy": 0.19293557378565107,
+    "per_genotype": {
+     "cyp2c9_s1s1": {
+      "n": 647,
+      "recall": 0.9273570324574961
+     },
+     "cyp2c9_s1s2": {
+      "n": 104,
+      "recall": 0.07692307692307693
+     },
+     "cyp2c9_s1s3": {
+      "n": 75,
+      "recall": 0.05333333333333334
+     },
+     "cyp2c9_s2s2": {
+      "n": 7,
+      "recall": 0.0
+     },
+     "cyp2c9_s2s3": {
+      "n": 10,
+      "recall": 0.1
+     },
+     "cyp2c9_s3s3": {
+      "n": 4,
+      "recall": 0.0
+     }
+    },
+    "val_accuracy": 0.7372986369268897
+   },
+   "logistic_noclass": {
+    "accuracy": 0.7638724911452184,
+    "balanced_accuracy": 0.16666666666666666,
+    "per_genotype": {
+     "cyp2c9_s1s1": {
+      "n": 647,
+      "recall": 1.0
+     },
+     "cyp2c9_s1s2": {
+      "n": 104,
+      "recall": 0.0
+     },
+     "cyp2c9_s1s3": {
+      "n": 75,
+      "recall": 0.0
+     },
+     "cyp2c9_s2s2": {
+      "n": 7,
+      "recall": 0.0
+     },
+     "cyp2c9_s2s3": {
+      "n": 10,
+      "recall": 0.0
+     },
+     "cyp2c9_s3s3": {
+      "n": 4,
+      "recall": 0.0
+     }
+    },
+    "val_accuracy": 0.7633209417596035
+   },
+   "inv_flat": {
+    "accuracy": 0.7615112160566706,
+    "balanced_accuracy": 0.1661514683153014,
+    "per_genotype": {
+     "cyp2c9_s1s1": {
+      "n": 647,
+      "recall": 0.9969088098918083
+     },
+     "cyp2c9_s1s2": {
+      "n": 104,
+      "recall": 0.0
+     },
+     "cyp2c9_s1s3": {
+      "n": 75,
+      "recall": 0.0
+     },
+     "cyp2c9_s2s2": {
+      "n": 7,
+      "recall": 0.0
+     },
+     "cyp2c9_s2s3": {
+      "n": 10,
+      "recall": 0.0
+     },
+     "cyp2c9_s3s3": {
+      "n": 4,
+      "recall": 0.0
+     }
+    },
+    "scale": 3.394242137175293
+   },
+   "inv_cond": {
+    "accuracy": 0.7544273907910272,
+    "balanced_accuracy": 0.17049974240082433,
+    "per_genotype": {
+     "cyp2c9_s1s1": {
+      "n": 647,
+      "recall": 0.9829984544049459
+     },
+     "cyp2c9_s1s2": {
+      "n": 104,
+      "recall": 0.0
+     },
+     "cyp2c9_s1s3": {
+      "n": 75,
+      "recall": 0.04
+     },
+     "cyp2c9_s2s2": {
+      "n": 7,
+      "recall": 0.0
+     },
+     "cyp2c9_s2s3": {
+      "n": 10,
+      "recall": 0.0
+     },
+     "cyp2c9_s3s3": {
+      "n": 4,
+      "recall": 0.0
+     }
+    },
+    "scale": 3.394242137175293
+   },
+   "model_free": {
+    "chosen": "class_only",
+    "selected_on": "validation accuracy",
+    "family": [
+     "class_only",
+     "logistic",
+     "trees"
+    ],
+    "accuracy": 0.7638724911452184,
+    "balanced_accuracy": 0.16666666666666666
+   },
+   "runtime_s": 1.2
+  },
+  {
+   "gene": "CYP2C9",
+   "seed": 2,
+   "k": 6,
+   "n_targets": 837,
+   "n_train": 3742,
+   "prior": [
+    0.757883484767504,
+    0.1293425975414217,
+    0.086851950828434,
+    0.00935328701229289,
+    0.012827365045430252,
+    0.0037413148049171567
+   ],
+   "marginal": {
+    "accuracy": 0.7383512544802867,
+    "balanced_accuracy": 0.16666666666666666,
+    "per_genotype": {
+     "cyp2c9_s1s1": {
+      "n": 618,
+      "recall": 1.0
+     },
+     "cyp2c9_s1s2": {
+      "n": 115,
+      "recall": 0.0
+     },
+     "cyp2c9_s1s3": {
+      "n": 82,
+      "recall": 0.0
+     },
+     "cyp2c9_s2s2": {
+      "n": 10,
+      "recall": 0.0
+     },
+     "cyp2c9_s2s3": {
+      "n": 8,
+      "recall": 0.0
+     },
+     "cyp2c9_s3s3": {
+      "n": 4,
+      "recall": 0.0
+     }
+    },
+    "val_accuracy": 0.7558569667077681
+   },
+   "class_only": {
+    "accuracy": 0.7383512544802867,
+    "balanced_accuracy": 0.16666666666666666,
+    "per_genotype": {
+     "cyp2c9_s1s1": {
+      "n": 618,
+      "recall": 1.0
+     },
+     "cyp2c9_s1s2": {
+      "n": 115,
+      "recall": 0.0
+     },
+     "cyp2c9_s1s3": {
+      "n": 82,
+      "recall": 0.0
+     },
+     "cyp2c9_s2s2": {
+      "n": 10,
+      "recall": 0.0
+     },
+     "cyp2c9_s2s3": {
+      "n": 8,
+      "recall": 0.0
+     },
+     "cyp2c9_s3s3": {
+      "n": 4,
+      "recall": 0.0
+     }
+    },
+    "val_accuracy": 0.7558569667077681,
+    "map": [
+     0,
+     0,
+     0
+    ]
+   },
+   "logistic": {
+    "accuracy": 0.7395459976105138,
+    "balanced_accuracy": 0.16869918699186992,
+    "per_genotype": {
+     "cyp2c9_s1s1": {
+      "n": 618,
+      "recall": 1.0
+     },
+     "cyp2c9_s1s2": {
+      "n": 115,
+      "recall": 0.0
+     },
+     "cyp2c9_s1s3": {
+      "n": 82,
+      "recall": 0.012195121951219513
+     },
+     "cyp2c9_s2s2": {
+      "n": 10,
+      "recall": 0.0
+     },
+     "cyp2c9_s2s3": {
+      "n": 8,
+      "recall": 0.0
+     },
+     "cyp2c9_s3s3": {
+      "n": 4,
+      "recall": 0.0
+     }
+    },
+    "val_accuracy": 0.750924784217016
+   },
+   "trees": {
+    "accuracy": 0.7299880525686977,
+    "balanced_accuracy": 0.2088949718644506,
+    "per_genotype": {
+     "cyp2c9_s1s1": {
+      "n": 618,
+      "recall": 0.959546925566343
+     },
+     "cyp2c9_s1s2": {
+      "n": 115,
+      "recall": 0.09565217391304348
+     },
+     "cyp2c9_s1s3": {
+      "n": 82,
+      "recall": 0.07317073170731707
+     },
+     "cyp2c9_s2s2": {
+      "n": 10,
+      "recall": 0.0
+     },
+     "cyp2c9_s2s3": {
+      "n": 8,
+      "recall": 0.125
+     },
+     "cyp2c9_s3s3": {
+      "n": 4,
+      "recall": 0.0
+     }
+    },
+    "val_accuracy": 0.7090012330456227
+   },
+   "logistic_noclass": {
+    "accuracy": 0.7383512544802867,
+    "balanced_accuracy": 0.16666666666666666,
+    "per_genotype": {
+     "cyp2c9_s1s1": {
+      "n": 618,
+      "recall": 1.0
+     },
+     "cyp2c9_s1s2": {
+      "n": 115,
+      "recall": 0.0
+     },
+     "cyp2c9_s1s3": {
+      "n": 82,
+      "recall": 0.0
+     },
+     "cyp2c9_s2s2": {
+      "n": 10,
+      "recall": 0.0
+     },
+     "cyp2c9_s2s3": {
+      "n": 8,
+      "recall": 0.0
+     },
+     "cyp2c9_s3s3": {
+      "n": 4,
+      "recall": 0.0
+     }
+    },
+    "val_accuracy": 0.7558569667077681
+   },
+   "inv_flat": {
+    "accuracy": 0.7371565113500598,
+    "balanced_accuracy": 0.16992264582840003,
+    "per_genotype": {
+     "cyp2c9_s1s1": {
+      "n": 618,
+      "recall": 0.9951456310679612
+     },
+     "cyp2c9_s1s2": {
+      "n": 115,
+      "recall": 0.0
+     },
+     "cyp2c9_s1s3": {
+      "n": 82,
+      "recall": 0.024390243902439025
+     },
+     "cyp2c9_s2s2": {
+      "n": 10,
+      "recall": 0.0
+     },
+     "cyp2c9_s2s3": {
+      "n": 8,
+      "recall": 0.0
+     },
+     "cyp2c9_s3s3": {
+      "n": 4,
+      "recall": 0.0
+     }
+    },
+    "scale": 3.394242137175293
+   },
+   "inv_cond": {
+    "accuracy": 0.7407407407407407,
+    "balanced_accuracy": 0.1760202068040098,
+    "per_genotype": {
+     "cyp2c9_s1s1": {
+      "n": 618,
+      "recall": 0.9951456310679612
+     },
+     "cyp2c9_s1s2": {
+      "n": 115,
+      "recall": 0.0
+     },
+     "cyp2c9_s1s3": {
+      "n": 82,
+      "recall": 0.06097560975609756
+     },
+     "cyp2c9_s2s2": {
+      "n": 10,
+      "recall": 0.0
+     },
+     "cyp2c9_s2s3": {
+      "n": 8,
+      "recall": 0.0
+     },
+     "cyp2c9_s3s3": {
+      "n": 4,
+      "recall": 0.0
+     }
+    },
+    "scale": 3.394242137175293
+   },
+   "model_free": {
+    "chosen": "class_only",
+    "selected_on": "validation accuracy",
+    "family": [
+     "class_only",
+     "logistic",
+     "trees"
+    ],
+    "accuracy": 0.7383512544802867,
+    "balanced_accuracy": 0.16666666666666666
+   },
+   "runtime_s": 1.2
+  },
+  {
+   "gene": "CYP2C9",
+   "seed": 3,
+   "k": 6,
+   "n_targets": 840,
+   "n_train": 3748,
+   "prior": [
+    0.763607257203842,
+    0.12593383137673425,
+    0.08457844183564568,
+    0.010138740661686232,
+    0.011739594450373533,
+    0.00400213447171825
+   ],
+   "marginal": {
+    "accuracy": 0.7357142857142858,
+    "balanced_accuracy": 0.16666666666666666,
+    "per_genotype": {
+     "cyp2c9_s1s1": {
+      "n": 618,
+      "recall": 1.0
+     },
+     "cyp2c9_s1s2": {
+      "n": 119,
+      "recall": 0.0
+     },
+     "cyp2c9_s1s3": {
+      "n": 81,
+      "recall": 0.0
+     },
+     "cyp2c9_s2s2": {
+      "n": 10,
+      "recall": 0.0
+     },
+     "cyp2c9_s2s3": {
+      "n": 11,
+      "recall": 0.0
+     },
+     "cyp2c9_s3s3": {
+      "n": 1,
+      "recall": 0.0
+     }
+    },
+    "val_accuracy": 0.7319201995012469
+   },
+   "class_only": {
+    "accuracy": 0.7357142857142858,
+    "balanced_accuracy": 0.16666666666666666,
+    "per_genotype": {
+     "cyp2c9_s1s1": {
+      "n": 618,
+      "recall": 1.0
+     },
+     "cyp2c9_s1s2": {
+      "n": 119,
+      "recall": 0.0
+     },
+     "cyp2c9_s1s3": {
+      "n": 81,
+      "recall": 0.0
+     },
+     "cyp2c9_s2s2": {
+      "n": 10,
+      "recall": 0.0
+     },
+     "cyp2c9_s2s3": {
+      "n": 11,
+      "recall": 0.0
+     },
+     "cyp2c9_s3s3": {
+      "n": 1,
+      "recall": 0.0
+     }
+    },
+    "val_accuracy": 0.7319201995012469,
+    "map": [
+     0,
+     0,
+     0
+    ]
+   },
+   "logistic": {
+    "accuracy": 0.7357142857142858,
+    "balanced_accuracy": 0.16666666666666666,
+    "per_genotype": {
+     "cyp2c9_s1s1": {
+      "n": 618,
+      "recall": 1.0
+     },
+     "cyp2c9_s1s2": {
+      "n": 119,
+      "recall": 0.0
+     },
+     "cyp2c9_s1s3": {
+      "n": 81,
+      "recall": 0.0
+     },
+     "cyp2c9_s2s2": {
+      "n": 10,
+      "recall": 0.0
+     },
+     "cyp2c9_s2s3": {
+      "n": 11,
+      "recall": 0.0
+     },
+     "cyp2c9_s3s3": {
+      "n": 1,
+      "recall": 0.0
+     }
+    },
+    "val_accuracy": 0.7281795511221946
+   },
+   "trees": {
+    "accuracy": 0.719047619047619,
+    "balanced_accuracy": 0.20706546487052865,
+    "per_genotype": {
+     "cyp2c9_s1s1": {
+      "n": 618,
+      "recall": 0.9563106796116505
+     },
+     "cyp2c9_s1s2": {
+      "n": 119,
+      "recall": 0.06722689075630252
+     },
+     "cyp2c9_s1s3": {
+      "n": 81,
+      "recall": 0.037037037037037035
+     },
+     "cyp2c9_s2s2": {
+      "n": 10,
+      "recall": 0.0
+     },
+     "cyp2c9_s2s3": {
+      "n": 11,
+      "recall": 0.18181818181818182
+     },
+     "cyp2c9_s3s3": {
+      "n": 1,
+      "recall": 0.0
+     }
+    },
+    "val_accuracy": 0.7057356608478803
+   },
+   "logistic_noclass": {
+    "accuracy": 0.7357142857142858,
+    "balanced_accuracy": 0.16666666666666666,
+    "per_genotype": {
+     "cyp2c9_s1s1": {
+      "n": 618,
+      "recall": 1.0
+     },
+     "cyp2c9_s1s2": {
+      "n": 119,
+      "recall": 0.0
+     },
+     "cyp2c9_s1s3": {
+      "n": 81,
+      "recall": 0.0
+     },
+     "cyp2c9_s2s2": {
+      "n": 10,
+      "recall": 0.0
+     },
+     "cyp2c9_s2s3": {
+      "n": 11,
+      "recall": 0.0
+     },
+     "cyp2c9_s3s3": {
+      "n": 1,
+      "recall": 0.0
+     }
+    },
+    "val_accuracy": 0.7319201995012469
+   },
+   "inv_flat": {
+    "accuracy": 0.736904761904762,
+    "balanced_accuracy": 0.16872427983539096,
+    "per_genotype": {
+     "cyp2c9_s1s1": {
+      "n": 618,
+      "recall": 1.0
+     },
+     "cyp2c9_s1s2": {
+      "n": 119,
+      "recall": 0.0
+     },
+     "cyp2c9_s1s3": {
+      "n": 81,
+      "recall": 0.012345679012345678
+     },
+     "cyp2c9_s2s2": {
+      "n": 10,
+      "recall": 0.0
+     },
+     "cyp2c9_s2s3": {
+      "n": 11,
+      "recall": 0.0
+     },
+     "cyp2c9_s3s3": {
+      "n": 1,
+      "recall": 0.0
+     }
+    },
+    "scale": 3.394242137175293
+   },
+   "inv_cond": {
+    "accuracy": 0.7333333333333333,
+    "balanced_accuracy": 0.17685484837588397,
+    "per_genotype": {
+     "cyp2c9_s1s1": {
+      "n": 618,
+      "recall": 0.9870550161812298
+     },
+     "cyp2c9_s1s2": {
+      "n": 119,
+      "recall": 0.0
+     },
+     "cyp2c9_s1s3": {
+      "n": 81,
+      "recall": 0.07407407407407407
+     },
+     "cyp2c9_s2s2": {
+      "n": 10,
+      "recall": 0.0
+     },
+     "cyp2c9_s2s3": {
+      "n": 11,
+      "recall": 0.0
+     },
+     "cyp2c9_s3s3": {
+      "n": 1,
+      "recall": 0.0
+     }
+    },
+    "scale": 3.394242137175293
+   },
+   "model_free": {
+    "chosen": "class_only",
+    "selected_on": "validation accuracy",
+    "family": [
+     "class_only",
+     "logistic",
+     "trees"
+    ],
+    "accuracy": 0.7357142857142858,
+    "balanced_accuracy": 0.16666666666666666
+   },
+   "runtime_s": 1.1
+  },
+  {
+   "gene": "CYP2C9",
+   "seed": 4,
+   "k": 6,
+   "n_targets": 837,
+   "n_train": 3751,
+   "prior": [
+    0.7557984537456678,
+    0.13249800053319116,
+    0.08824313516395628,
+    0.009864036256998134,
+    0.009330845107971207,
+    0.004265529192215409
+   ],
+   "marginal": {
+    "accuracy": 0.7359617682198327,
+    "balanced_accuracy": 0.16666666666666666,
+    "per_genotype": {
+     "cyp2c9_s1s1": {
+      "n": 616,
+      "recall": 1.0
+     },
+     "cyp2c9_s1s2": {
+      "n": 116,
+      "recall": 0.0
+     },
+     "cyp2c9_s1s3": {
+      "n": 81,
+      "recall": 0.0
+     },
+     "cyp2c9_s2s2": {
+      "n": 8,
+      "recall": 0.0
+     },
+     "cyp2c9_s2s3": {
+      "n": 13,
+      "recall": 0.0
+     },
+     "cyp2c9_s3s3": {
+      "n": 3,
+      "recall": 0.0
+     }
+    },
+    "val_accuracy": 0.7680798004987531
+   },
+   "class_only": {
+    "accuracy": 0.7359617682198327,
+    "balanced_accuracy": 0.16666666666666666,
+    "per_genotype": {
+     "cyp2c9_s1s1": {
+      "n": 616,
+      "recall": 1.0
+     },
+     "cyp2c9_s1s2": {
+      "n": 116,
+      "recall": 0.0
+     },
+     "cyp2c9_s1s3": {
+      "n": 81,
+      "recall": 0.0
+     },
+     "cyp2c9_s2s2": {
+      "n": 8,
+      "recall": 0.0
+     },
+     "cyp2c9_s2s3": {
+      "n": 13,
+      "recall": 0.0
+     },
+     "cyp2c9_s3s3": {
+      "n": 3,
+      "recall": 0.0
+     }
+    },
+    "val_accuracy": 0.7680798004987531,
+    "map": [
+     0,
+     0,
+     0
+    ]
+   },
+   "logistic": {
+    "accuracy": 0.7371565113500598,
+    "balanced_accuracy": 0.18306128028350252,
+    "per_genotype": {
+     "cyp2c9_s1s1": {
+      "n": 616,
+      "recall": 0.9967532467532467
+     },
+     "cyp2c9_s1s2": {
+      "n": 116,
+      "recall": 0.0
+     },
+     "cyp2c9_s1s3": {
+      "n": 81,
+      "recall": 0.024691358024691357
+     },
+     "cyp2c9_s2s2": {
+      "n": 8,
+      "recall": 0.0
+     },
+     "cyp2c9_s2s3": {
+      "n": 13,
+      "recall": 0.07692307692307693
+     },
+     "cyp2c9_s3s3": {
+      "n": 3,
+      "recall": 0.0
+     }
+    },
+    "val_accuracy": 0.770573566084788
+   },
+   "trees": {
+    "accuracy": 0.7072879330943848,
+    "balanced_accuracy": 0.17727194403439617,
+    "per_genotype": {
+     "cyp2c9_s1s1": {
+      "n": 616,
+      "recall": 0.9415584415584416
+     },
+     "cyp2c9_s1s2": {
+      "n": 116,
+      "recall": 0.0603448275862069
+     },
+     "cyp2c9_s1s3": {
+      "n": 81,
+      "recall": 0.06172839506172839
+     },
+     "cyp2c9_s2s2": {
+      "n": 8,
+      "recall": 0.0
+     },
+     "cyp2c9_s2s3": {
+      "n": 13,
+      "recall": 0.0
+     },
+     "cyp2c9_s3s3": {
+      "n": 3,
+      "recall": 0.0
+     }
+    },
+    "val_accuracy": 0.7443890274314214
+   },
+   "logistic_noclass": {
+    "accuracy": 0.7359617682198327,
+    "balanced_accuracy": 0.16666666666666666,
+    "per_genotype": {
+     "cyp2c9_s1s1": {
+      "n": 616,
+      "recall": 1.0
+     },
+     "cyp2c9_s1s2": {
+      "n": 116,
+      "recall": 0.0
+     },
+     "cyp2c9_s1s3": {
+      "n": 81,
+      "recall": 0.0
+     },
+     "cyp2c9_s2s2": {
+      "n": 8,
+      "recall": 0.0
+     },
+     "cyp2c9_s2s3": {
+      "n": 13,
+      "recall": 0.0
+     },
+     "cyp2c9_s3s3": {
+      "n": 3,
+      "recall": 0.0
+     }
+    },
+    "val_accuracy": 0.7680798004987531
+   },
+   "inv_flat": {
+    "accuracy": 0.7335722819593787,
+    "balanced_accuracy": 0.16612554112554112,
+    "per_genotype": {
+     "cyp2c9_s1s1": {
+      "n": 616,
+      "recall": 0.9967532467532467
+     },
+     "cyp2c9_s1s2": {
+      "n": 116,
+      "recall": 0.0
+     },
+     "cyp2c9_s1s3": {
+      "n": 81,
+      "recall": 0.0
+     },
+     "cyp2c9_s2s2": {
+      "n": 8,
+      "recall": 0.0
+     },
+     "cyp2c9_s2s3": {
+      "n": 13,
+      "recall": 0.0
+     },
+     "cyp2c9_s3s3": {
+      "n": 3,
+      "recall": 0.0
+     }
+    },
+    "scale": 3.394242137175293
+   },
+   "inv_cond": {
+    "accuracy": 0.7359617682198327,
+    "balanced_accuracy": 0.1756019186574742,
+    "per_genotype": {
+     "cyp2c9_s1s1": {
+      "n": 616,
+      "recall": 0.9918831168831169
+     },
+     "cyp2c9_s1s2": {
+      "n": 116,
+      "recall": 0.0
+     },
+     "cyp2c9_s1s3": {
+      "n": 81,
+      "recall": 0.06172839506172839
+     },
+     "cyp2c9_s2s2": {
+      "n": 8,
+      "recall": 0.0
+     },
+     "cyp2c9_s2s3": {
+      "n": 13,
+      "recall": 0.0
+     },
+     "cyp2c9_s3s3": {
+      "n": 3,
+      "recall": 0.0
+     }
+    },
+    "scale": 3.394242137175293
+   },
+   "model_free": {
+    "chosen": "logistic",
+    "selected_on": "validation accuracy",
+    "family": [
+     "class_only",
+     "logistic",
+     "trees"
+    ],
+    "accuracy": 0.7371565113500598,
+    "balanced_accuracy": 0.18306128028350252
+   },
+   "runtime_s": 1.1
+  }
+ ]
+}

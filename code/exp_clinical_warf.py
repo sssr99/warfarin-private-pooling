@@ -1,6 +1,9 @@
 """Revision experiments for the warfarin branch (reviewer items R1-3, R2-1/2/3/4, R3-4).
 
-usage: python3 -I exp_clinical_warf.py <warfarin_clean.npz> <out.json> [seeds=5]
+usage: python3 -I exp_clinical_warf.py <warfarin_clean.npz> <out.json> [seeds=5] [seed0=0]
+
+seed0 shifts the seed block: `20 20` runs seeds 20-39, a block never scored before, which is
+how the confirmatory run of S2 is produced.
 
 Everything runs in plaintext on the SAME model the paper encrypts (projected polynomial
 network, H=4, two one-vs-rest heads) and on the SAME per-seed 70/15/15 within-site splits as
@@ -20,7 +23,8 @@ Arms and measurements produced here:
                 ablation), clinical covariates only.
   perclass      confusion matrix, per-class sensitivity/specificity/precision/F1 and the
                 adjacent-vs-opposite error split for the joint model.
-  ancestry      macro-F1 of joint and alone within each self-reported OMB race group.
+  ancestry      macro-F1 of joint and alone within each self-reported OMB race group. The paired
+                within-group test is formed from these per-seed values by make_tables_warf.py.
   iwpc          the published IWPC pharmacogenetic and clinical dosing algorithms (NEJM 2009
                 360:753, supplementary appendix S1e/S1f), predicted weekly dose binned into
                 the same three classes, scored on the same held-out patients.
@@ -187,7 +191,7 @@ def perclass(y, p):
     return out
 
 
-def main(npz, out_json, nseeds=5):
+def main(npz, out_json, nseeds=5, seed0=0):
     t0 = time.time()
     D = np.load(npz, allow_pickle=True)
     X0, y, site = D['X'], D['y'], D['site']
@@ -196,6 +200,7 @@ def main(npz, out_json, nseeds=5):
     geno_cols = [j for j, n in enumerate(names) if n.startswith(('cyp2c9', 'vkorc1'))]
     clin_cols = [j for j in range(X0.shape[1]) if j not in geno_cols]
     nseeds = int(nseeds)
+    seed0 = int(seed0)
 
     ARMS = ['majority', 'alone', 'avgloc', 'fedavg_E1', 'fedavg_E5', 'fedavg_E20',
             'joint', 'logreg', 'joint_narrowgrid', 'alone_narrowgrid',
@@ -235,7 +240,7 @@ def main(npz, out_json, nseeds=5):
         else:
             conf_rows[:] = _s['conf_rows']
         print('resumed after seed %d' % (_start - 1), flush=True)
-    for seed in range(_start, nseeds):
+    for seed in range(seed0 + _start, seed0 + nseeds):
         rng = np.random.default_rng(seed)
         tr = np.zeros(len(y), bool); va = np.zeros(len(y), bool)
         for s in sites:                      # identical to pilot.py / common_warf.split
@@ -331,7 +336,7 @@ def main(npz, out_json, nseeds=5):
     assert all(len(v) == nseeds for v in glob.values()), 'seed accumulator length mismatch'
     assert len(pcl) == nseeds and len(conf_rows) == nseeds, 'seed accumulator length mismatch'
     # ------------------------------------------------------------- aggregate
-    res = {'seeds': nseeds, 'grid': 'quantiles 0.02-0.98 x 49 (both thresholds)',
+    res = {'seeds': nseeds, 'seed0': seed0, 'grid': 'quantiles 0.02-0.98 x 49 (both thresholds)',
            'n_features_full': int(X0.shape[1]) + 1,
            'n_features_clinical_only': len(clin_cols) + 1,
            'genotype_columns_removed': [names[j] for j in geno_cols],
@@ -359,6 +364,7 @@ def main(npz, out_json, nseeds=5):
                      ('joint', 'fedavg_E5'), ('joint', 'fedavg_E20'), ('fedavg_E1', 'avgloc'),
                      ('joint', 'joint_clinical_only'), ('joint', 'iwpc_pharmacogenetic'),
                      ('joint', 'logreg'))}
+
     res['runtime_s'] = round(time.time() - t0, 1)
     with open(out_json, 'w') as f:
         json.dump(res, f, indent=1)
@@ -368,4 +374,5 @@ def main(npz, out_json, nseeds=5):
 
 
 if __name__ == '__main__':
-    main(sys.argv[1], sys.argv[2], sys.argv[3] if len(sys.argv) > 3 else 5)
+    main(sys.argv[1], sys.argv[2], sys.argv[3] if len(sys.argv) > 3 else 5,
+         sys.argv[4] if len(sys.argv) > 4 else 0)

@@ -90,6 +90,8 @@ python3 -I code/privacy_attacks_warf.py curve \
         results/attacks/curve.json 5
 python3 -I code/privacy_attacks_warf.py grad \
         results/attacks/grad.json 2
+python3 -I code/exp_invbaseline_warf.py \
+        results/attacks/inv_baseline.json 5
 python3 -I code/fig_privacy_warf.py results \
         paper/fig_privacy_warf.pdf
 python3 -I code/make_tables_warf.py
@@ -144,10 +146,11 @@ under the pinned 1.6.1 it gives the same ciphertext sizes byte for byte.
 | `he_threshold_e2e.py` | the full threshold protocol with P real key shares, end to end |
 | `he_warfarin.py`, `run_he_warfarin.sh` | single-key encrypted training (TenSEAL), clear and with DP noise |
 | `privacy_attacks_warf.py` | genotype inversion, membership inference, the privacy curve, record identification |
+| `exp_invbaseline_warf.py` | the model-free baseline the inversion attack is scored against |
 | `fig_privacy_warf.py` | the privacy-accuracy figure |
 | `make_tables_warf.py` | every LaTeX table and fact macro the paper uses |
 
-The loop above is the repeatability check behind Table S13: both sides of the cost ratio
+The loop above is the repeatability check behind Table S14: both sides of the cost ratio
 re-measured three times, on a second machine of the same shape as the one the paper's timings
 come from. `results/timing_repeats/README.txt` records that machine. If the directory is absent
 `make_tables_warf.py` simply emits no `\frepeat*` macro and the supplement paragraph that uses

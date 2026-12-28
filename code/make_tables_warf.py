@@ -1,6 +1,6 @@
 """Generate every LaTeX table and fact of the warfarin paper from the stored results.
 
-usage: python3 -I code/make_tables_warf.py [outdir]   (default: paper/tables_warf/ in this repository)
+usage: python3 -I code/make_tables_warf.py [outdir]   (default: paper/tables_warf/)
 
 No number is typed into the paper by hand: main.tex \\input{}s these files.
 """
@@ -40,6 +40,8 @@ ceil = J('results/ceiling.json')
 extra = J('results/extra.json')
 tuned = J('results/tuned.json')          # grid-searched trees, target-INR ablation
 inv = J('results/attacks/inversion.json')
+_ibp = os.path.join(W, 'results/attacks/inv_baseline.json')
+ib = J('results/attacks/inv_baseline.json') if os.path.exists(_ibp) else None
 mi = J('results/attacks/mi.json')
 cur = J('results/attacks/curve.json')
 grad = J('results/attacks/grad.json')
@@ -201,6 +203,47 @@ for g, lab in anc_lab.items():
         facts['anc_' + g.split('_')[1] + '_gain'] = f"{jm - am:+.3f}"
 w('tab_clin_group.tex', "\n".join(glines))
 
+# --- within-ancestry pooling gains with their intervals and Holm-adjusted p (S2, Table S4).
+# The main text states four subgroup gains as findings, so each gets the treatment every other
+# comparison in the paper gets: paired on the seed over the stored per-seed values, a 95% interval,
+# and a Holm adjustment over these four. They are their own family, not part of the main one; S3
+# says why. Formed here rather than in exp_clinical_warf.py so that no experiment is re-run: the
+# per-seed values these use are the ones already in results/clinical.json.
+from scipy import stats as _anc_st                                           # noqa: E402
+
+_anc_t = {}
+for g in clin['ancestry']['joint']:
+    _j = np.asarray(clin['ancestry']['joint'][g]['per_seed'], float)
+    _a = np.asarray(clin['ancestry']['alone'][g]['per_seed'], float)
+    _d = _j - _a
+    _t, _p = _anc_st.ttest_rel(_j, _a)
+    _ci = _anc_st.t.interval(0.95, len(_d) - 1, loc=_d.mean(), scale=_anc_st.sem(_d))
+    _anc_t[g] = {'mean_diff': float(_d.mean()), 'ci95': [float(_ci[0]), float(_ci[1])],
+                 't': float(_t), 'p': float(_p),
+                 'wilcoxon_p': float(_anc_st.wilcoxon(_j, _a).pvalue)}
+_anc_order = sorted(_anc_t, key=lambda g: _anc_t[g]['p'])
+_anc_prev = 0.0
+for _i, _g in enumerate(_anc_order):                      # Holm-Bonferroni over the four
+    _anc_prev = min(1.0, max(_anc_prev, (len(_anc_order) - _i) * _anc_t[_g]['p']))
+    _anc_t[_g]['p_holm'] = _anc_prev
+
+alines = []
+for g, lab in anc_lab.items():
+    if g not in _anc_t:
+        continue
+    t = _anc_t[g]
+    _lo, _hi = t['ci95']
+    _key = 'anc_' + g.split('_')[1]
+    facts[_key + '_ci'] = f"[${_lo:+.3f}$, ${_hi:+.3f}$]"
+    facts[_key + '_pholm'] = "<0.001" if t['p_holm'] < 0.001 else f"={t['p_holm']:.3f}"
+    _ng = '{:,}'.format(_gc['cohort_by_race'][g]).replace(',', '{,}')
+    _nh = int(round(_hc['by_race_mean'][g]))
+    alines.append(f"{lab} & {_ng} ({_nh}) & {t['mean_diff']:+.3f} & "
+                  f"[${_lo:+.3f}$, ${_hi:+.3f}$] & "
+                  f"{('$<$0.001' if t['p'] < 0.001 else '%.3f' % t['p'])} & "
+                  f"{('$<$0.001' if t['p_holm'] < 0.001 else '%.3f' % t['p_holm'])} \\\\")
+w('tab_ancestry.tex', "\n".join(alines))
+
 # ------------------------------------------------- second-review extras: within-20%, subgroups
 _x = extra['macro_f1']
 _w = extra['within20']
@@ -285,7 +328,7 @@ w('tab_cost.tex', "\n".join([
     f"{np.mean([h['sec_joint_decrypt_step'] for h in thr['heads']]):.1f}\\,s$^{{d}}$ & none \\\\",
     f"Weight uplink, per step, one party & {facts['enc_upload_mb']}\\,MB & none \\\\",
     f"Gradient uplink, per site per step & none & {sag['bytes_up_per_site_step'] / 1000:.1f}\\,kB \\\\",
-    f"Whole run, 100 steps, two heads$^{{a}}$ & {_up_enc_run:.0f}\\,GB, {_t_enc_run:.0f}\\,min & "
+    f"Rows above, 100 steps, two heads$^{{a}}$ & {_up_enc_run:.0f}\\,GB, {_t_enc_run:.0f}\\,min & "
     f"{sag['mb_up_all_sites_run']:.1f}\\,MB, $<1$\\,s \\\\",
     f"\\textbf{{Whole run, end to end, {thr['P']} key shares}}$^{{b}}$ & "
     f"\\textbf{{{_t_thr_run_h:.1f}\\,h, {_thr_up_run_mb / 1000:.2f}\\,GB}} & "
@@ -337,12 +380,20 @@ for gene, label, k in (('VKORC1_-1639', 'VKORC1 $-1639$ (3 genotypes)', 'vk'),
     base = np.mean([r['baseline_marginal'] for r in rs])
     off = [r['protection_off']['accuracy'] for r in rs]
     bal = np.mean([r['protection_off']['balanced_accuracy'] for r in rs])
-    cells = [f"{base:.3f}", ms(off), f"{bal:.3f}"]
+    cells = [f"{base:.3f}"]
+    if ib:
+        # the model-free adversary: same covariates, same dose class, no model (S4)
+        _fr = [r['model_free']['accuracy'] for r in ib['runs'] if r['gene'] == gene]
+        cells.append(f"{float(np.mean(_fr)):.3f}")
+    cells += [ms(off), f"{bal:.3f}"]
     facts[f'inv_{k}_bal'] = round(float(bal), 3)
     _nm = [r['protection_off']['recall_non_modal'] for r in rs
            if r['protection_off']['recall_non_modal'] is not None]
     facts[f'inv_{k}_minor'] = round(float(np.mean(_nm)), 3) if _nm else '--'
-    for z in (8, 16):
+    # The table carries the two levels the argument turns on: z=2 is the largest noise at which any
+    # utility survives, z=8 the level at which inversion is back at the population baseline. The
+    # higher levels are in Table S6 and say the same thing as z=8.
+    for z in (2, 8):
         cells.append(f"{np.mean([r[f'protection_on_z{z}']['accuracy'] for r in rs]):.3f}")
     lines.append(f"{label} & " + " & ".join(cells) + " \\\\")
     facts[f'inv_{k}_base'] = round(float(base), 3)
@@ -360,6 +411,52 @@ for _z in (2, 4):
             "%.3f" % float(np.mean([r[_k]['accuracy'] for r in _vk]))
 facts['inv_n_targets'] = int(np.mean([r['n_targets'] for r in inv['runs'] if r['gene'].startswith('VKORC1')]))
 facts['inv_seeds'] = len([r for r in inv['runs'] if r['gene'] == 'CYP2C9'])
+
+# ------------------------------- the model-free baseline for the inversion attack (S4)
+# The marginal baseline answers "what does an attacker who knows nothing know?", not "what does
+# releasing the model cost?", because the inversion adversary also holds the covariates and the
+# patient's own dose class. This block prices that adversary, and the best model-based one.
+# Guarded by the presence of the result file, so the pipeline still runs without it.
+if ib:
+    _ibt = ib['tests']
+    for gene, k in (('VKORC1_-1639', 'vk'), ('CYP2C9', 'cy')):
+        rs = [r for r in ib['runs'] if r['gene'] == gene]
+        acc = lambda kk: [r[kk]['accuracy'] for r in rs]
+        for tag, nm in (('model_free', 'free'), ('inv_cond', 'cond'), ('inv_flat', 'flat')):
+            facts[f'invb_{k}_{nm}'] = "%.3f" % float(np.mean(acc(tag)))
+        facts[f'invb_{k}_free_bal'] = "%.3f" % float(np.mean(
+            [r['model_free']['balanced_accuracy'] for r in rs]))
+        facts[f'invb_{k}_free_ci'] = _ci_seeds(acc('model_free'))
+        facts[f'invb_{k}_class_only'] = "%.3f" % float(np.mean(acc('class_only')))
+        facts[f'invb_{k}_no_class'] = "%.3f" % float(np.mean(acc('logistic_noclass')))
+        facts[f'invb_{k}_trees'] = "%.3f" % float(np.mean(acc('trees')))
+        _t = _ibt[gene]['inv_cond_vs_model_free']
+        facts[f'invb_{k}_cost'] = "%+.3f" % _t['mean_diff']
+        facts[f'invb_{k}_cost_ci'] = "[$%+.3f$, $%+.3f$]" % tuple(_t['ci95'])
+        facts[f'invb_{k}_cost_p'] = _pfmt(_t['p'])
+    # the headline replacement for \finvgainpoints: what the released model adds over an
+    # adversary who holds the same side information and no model
+    facts['invb_vk_cost_points'] = "%.1f" % abs(
+        100 * _ibt['VKORC1_-1639']['inv_cond_vs_model_free']['mean_diff'])
+    facts['invb_vk_free_points'] = "%.1f" % (
+        100 * _ibt['VKORC1_-1639']['model_free_vs_marginal']['mean_diff'])
+    facts['invb_seeds'] = len([r for r in ib['runs'] if r['gene'] == 'CYP2C9'])
+    facts['invb_chosen'] = 'multinomial logistic regression'
+    # S4 table: the ladder of adversaries, both genes
+    _rows = [('Guess the commonest genotype (the marginal)', 'marginal'),
+             ('Covariates only, no model', 'logistic_noclass'),
+             ('Covariates + own dose class, no model', 'model_free'),
+             ('Inversion: marginal prior + released model', 'inv_flat'),
+             ('Inversion: covariate prior + released model', 'inv_cond')]
+    _lines = []
+    for lab, tag in _rows:
+        cells = []
+        for gene in ('VKORC1_-1639', 'CYP2C9'):
+            rs = [r for r in ib['runs'] if r['gene'] == gene]
+            cells.append(ms([r[tag]['accuracy'] for r in rs]))
+            cells.append("%.3f" % float(np.mean([r[tag]['balanced_accuracy'] for r in rs])))
+        _lines.append(f"{lab} & " + " & ".join(cells) + " \\\\")
+    w('tab_invbaseline.tex', "\n".join(_lines))
 
 # ---------------------------------------------------------------- Table 4: membership inference per site
 sizes, own, pool_, z16 = {}, {}, {}, {}
@@ -651,6 +748,86 @@ w('tab_pvalues.tex', "\n".join(
     f"{_labels[_k]} & {('%.3f' % _raw[_k]) if _raw[_k] >= 0.001 else '$<$0.001'} & "
     f"{('%.3f' % _adj[_k]) if _adj[_k] >= 0.001 else '$<$0.001'} \\\\"
     for _k in sorted(_raw, key=lambda kk: _raw[kk])))
+
+# ------------------------------------------- confirmatory run on a block of unscored seeds (S2)
+# Optional: results/clinical_fresh.json, produced by
+#   python3 -I code/exp_clinical_warf.py results/warfarin_clean.npz results/clinical_fresh.json 20 20
+# i.e. seeds 20-39, splits and thresholds redrawn, no arm or hyper-parameter touched. If the file
+# is absent the macros are not emitted and the supplement paragraph that uses them is not built.
+_fp = os.path.join(W, 'results/clinical_fresh.json')
+if os.path.exists(_fp):
+    _fr = J('results/clinical_fresh.json')
+    _FA = _fr['arms']
+    facts['confirm_seedlo'] = _fr.get('seed_block', [_fr.get('seed0', 20)])[0]
+    facts['confirm_seedhi'] = _fr.get('seed_block', [0, _fr.get('seed0', 20) + _fr['seeds'] - 1])[-1]
+    facts['confirm_nseeds'] = _fr['seeds']
+    for _a, _n in (('alone', 'alone'), ('joint', 'joint'), ('avgloc', 'avgloc'),
+                   ('fedavg_E1', 'fedavgone'), ('fedavg_E20', 'fedavgtwenty'),
+                   ('logreg', 'logreg')):
+        facts['confirm_' + _n] = f"{_FA[_a]['mean']:.3f}"
+    _ct = _fr['tests']['joint_vs_alone']
+    facts['confirm_gain'] = f"{_ct['mean_diff']:+.3f}"
+    facts['confirm_gain_ci'] = f"[${_ct['ci95'][0]:+.3f}$, ${_ct['ci95'][1]:+.3f}$]"
+    facts['confirm_gain_p'] = ("<0.001" if _ct['p'] < 0.001 else f"={_ct['p']:.3f}")
+    _cj = np.asarray(_fr['ancestry']['joint']['race_asian']['per_seed'], float)
+    _cl = np.asarray(_fr['ancestry']['alone']['race_asian']['per_seed'], float)
+    _cd = _cj - _cl
+    _cci = _anc_st.t.interval(0.95, len(_cd) - 1, loc=_cd.mean(), scale=_anc_st.sem(_cd))
+    facts['confirm_anc_asian_gain'] = f"{_cd.mean():+.3f}"
+    facts['confirm_anc_asian_ci'] = f"[${_cci[0]:+.3f}$, ${_cci[1]:+.3f}$]"
+
+# ------------------------------------------- repeatability of the cost ratio (S5, Section 5.4)
+# Optional: results/timing_repeats/, three repeats of BOTH sides of the ratio on a second
+# machine of the same shape as the one the paper's timings come from (see that directory's
+# README.txt). The encrypted repeats are 3 steps, which is what the per-step phase costs the
+# whole-run figure extrapolates from; the plaintext script averages 200 reps per site itself.
+# Absent the directory, no macro is emitted and the paragraph that uses them is not built.
+_RP = os.path.join(W, 'results/timing_repeats')
+_rhe = sorted(glob.glob(os.path.join(_RP, 'e2e_*_rep*.json')))
+_rsa = sorted(glob.glob(os.path.join(_RP, 'secagg_cost_rep*.json')))
+if _rhe and _rsa:
+    def _perstep(_d):
+        # the same four phases the whole-run figure above is built from, averaged over heads
+        return float(np.mean([_h['sec_weight_enc_step'] + _h['sec_server_step'] + _h['sec_pack_step']
+                              + _h['sec_joint_decrypt_step'] for _h in _d['heads']]))
+
+    def _sagrun(_d):
+        return ((sum(_v['sec_per_gradient'] for _v in _d['per_site'].values())
+                 + _d['sec_server_sum_per_step']) * _d['T'] * _d['heads'])
+
+    _hd = [json.load(open(_f)) for _f in _rhe]
+    _sd = [json.load(open(_f)) for _f in _rsa]
+    for _d in _hd:   # a repeat at another configuration would not be a repeat
+        assert _d['packed'] and _d['P'] == thr['P'] and _d['levels'] == thr['levels'] \
+            and _d['ring_dim'] == thr['ring_dim'], _d
+    _hs, _ss = [_perstep(_d) for _d in _hd], [_sagrun(_d) for _d in _sd]
+    _hr = [200 * _x / 3600.0 for _x in _hs]          # 100 steps, two heads, as above
+    _rr = sorted(200 * _p / _s for _p, _s in zip(_hs, _ss))
+    facts['repeat_runs'] = len(_hs)
+    facts['repeat_step_ref'] = "%.1f" % _perstep(thr)
+    facts['repeat_step_lo'] = "%.1f" % min(_hs)
+    facts['repeat_step_hi'] = "%.1f" % max(_hs)
+    facts['repeat_run_lo'] = "%.2f" % min(_hr)
+    facts['repeat_run_hi'] = "%.2f" % max(_hr)
+    facts['repeat_step_cv'] = "%.0f" % (100 * np.std(_hs, ddof=1) / np.mean(_hs))
+    facts['repeat_secagg_cv'] = "%.0f" % (100 * np.std(_ss, ddof=1) / np.mean(_ss))
+    facts['repeat_secagg_ref'] = "%.3f" % _secagg_run_s
+    facts['repeat_secagg_lo'] = "%.3f" % min(_ss)
+    facts['repeat_secagg_hi'] = "%.3f" % max(_ss)
+    # the ratio recomputed inside the second machine, both sides of it measured there
+    facts['repeat_ratio_lo'] = "{:,}".format(int(round(_rr[0], -3))).replace(',', '{,}')
+    facts['repeat_ratio_hi'] = "{:,}".format(int(round(_rr[-1], -3))).replace(',', '{,}')
+    facts['repeat_ratio_order'] = _orders(float(np.mean(_rr)))
+    facts['repeat_dev'] = '$%d\\times10^{-9}$' % round(max(_d['worst_dev'] for _d in _hd) * 1e9)
+    w('tab_repeat.tex', "\n".join([
+        f"Encrypted, per step per head & {facts['repeat_step_ref']}\\,s & "
+        f"{facts['repeat_step_lo']}--{facts['repeat_step_hi']}\\,s & {facts['repeat_step_cv']}\\% \\\\",
+        f"Encrypted, whole run$^{{a}}$ & {_t_thr_run_h:.2f}\\,h & "
+        f"{facts['repeat_run_lo']}--{facts['repeat_run_hi']}\\,h & {facts['repeat_step_cv']}\\% \\\\",
+        f"Secure aggregation, whole run$^{{a}}$ & {facts['repeat_secagg_ref']}\\,s & "
+        f"{facts['repeat_secagg_lo']}--{facts['repeat_secagg_hi']}\\,s & {facts['repeat_secagg_cv']}\\% \\\\",
+        f"Compute ratio & ${facts['cost_ratio_compute_run']}\\times$ & "
+        f"${facts['repeat_ratio_lo']}$--${facts['repeat_ratio_hi']}\\times$ & --- \\\\"]))
 
 # ---------------------------------------------------------------- facts as LaTeX macros
 with open(os.path.join(OUT, 'facts.tex'), 'w') as f:
